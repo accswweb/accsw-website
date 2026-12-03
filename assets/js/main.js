@@ -10,81 +10,7 @@
     return;
   }
 
-  // Shared Bulletin Discovery Utilities
-  const STORAGE_KEY = 'accsw_latest_bulletin';
-
-  function getCandidateSundays() {
-    const candidates = [];
-    const now = new Date();
-    const daysUntilSunday = (7 - now.getDay()) % 7;
-
-    for (let offset = 4; offset >= -16; offset--) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilSunday + offset * 7);
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const date = String(d.getDate()).padStart(2, '0');
-      candidates.push(`SW-${year}-${month}-${date}.pdf`);
-    }
-    return candidates;
-  }
-
-  async function probeFile(url) {
-    try {
-      const res = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
-      if (res.ok) return true;
-      if (res.status === 405) {
-        const ctrl = new AbortController();
-        const getRes = await fetch(url, { method: 'GET', signal: ctrl.signal, cache: 'no-cache' });
-        ctrl.abort();
-        return getRes.ok;
-      }
-      return false;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  async function resolveLatestBulletin(basePath = '') {
-    const candidates = getCandidateSundays();
-    const BATCH_SIZE = 4;
-    for (let i = 0; i < candidates.length; i += BATCH_SIZE) {
-      const batch = candidates.slice(i, i + BATCH_SIZE);
-      const results = await Promise.all(
-        batch.map(async (fname) => ({
-          fname,
-          exists: await probeFile(basePath + fname),
-        }))
-      );
-      for (const item of results) {
-        if (item.exists) {
-          try {
-            sessionStorage.setItem(STORAGE_KEY, item.fname);
-          } catch (e) {}
-          return item.fname;
-        }
-      }
-    }
-    return null;
-  }
-
-  // 2. Instant Bulletin Redirect Page (bulletins/index.html)
-  const bulletinFallback = document.documentElement.dataset.bulletinRedirect;
-  if (bulletinFallback) {
-    try {
-      const cached = sessionStorage.getItem(STORAGE_KEY);
-      if (cached) {
-        window.location.replace(cached);
-        return;
-      }
-    } catch (e) {}
-
-    resolveLatestBulletin('').then((latest) => {
-      window.location.replace(latest || bulletinFallback);
-    });
-    return;
-  }
-
-  // 3. Standard Page Initialization
+  // 2. Standard Page Initialization
   document.addEventListener('DOMContentLoaded', () => {
     const createSwirlSvg = (className, viewBox, preserveAspectRatio, paths) => {
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -268,59 +194,6 @@
         const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
         setLanguage(browserLang.startsWith('zh') ? 'zh' : 'en');
       }
-    }
-
-    // Dynamic Client-Side Bulletin Link Updater (navbar & home page cards)
-    const bulletinLinks = Array.from(document.querySelectorAll('a[href*="bulletins/"]'));
-    if (bulletinLinks.length > 0) {
-      let bulletinsBase = '../bulletins/';
-      const sampleHref = bulletinLinks[0].getAttribute('href') || '';
-      const idx = sampleHref.indexOf('bulletins/');
-      if (idx !== -1) {
-        bulletinsBase = sampleHref.substring(0, idx + 'bulletins/'.length);
-      }
-
-      let resolvedFilename = null;
-      try {
-        resolvedFilename = sessionStorage.getItem(STORAGE_KEY);
-      } catch (e) {}
-
-      const applyBulletinFilename = (filename) => {
-        if (!filename) return;
-        resolvedFilename = filename;
-        bulletinLinks.forEach((link) => {
-          link.setAttribute('href', bulletinsBase + filename);
-          link.setAttribute('target', '_blank');
-          link.setAttribute('rel', 'noopener noreferrer');
-        });
-      };
-
-      if (resolvedFilename) {
-        applyBulletinFilename(resolvedFilename);
-      }
-
-      const resolvePromise = resolveLatestBulletin(bulletinsBase).then((latest) => {
-        if (latest) applyBulletinFilename(latest);
-        return latest;
-      });
-
-      bulletinLinks.forEach((link) => {
-        link.addEventListener('click', async (e) => {
-          if (resolvedFilename) {
-            link.setAttribute('href', bulletinsBase + resolvedFilename);
-            return;
-          }
-          e.preventDefault();
-          try {
-            const timeout = new Promise((resolve) => setTimeout(resolve, 400));
-            const found = await Promise.race([resolvePromise, timeout]);
-            const target = found ? bulletinsBase + found : link.getAttribute('href');
-            window.open(target, '_blank', 'noopener,noreferrer');
-          } catch (err) {
-            window.open(link.getAttribute('href'), '_blank', 'noopener,noreferrer');
-          }
-        });
-      });
     }
 
     // Minimal Black & White Google Maps (About Page & Move Page)
