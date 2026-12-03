@@ -377,6 +377,12 @@ li {
   width: 100%;
 }
 
+.mobile-drawer .move-drawer-actions {
+  margin-top: 1.5rem;
+  justify-content: center;
+  gap: 1rem;
+}
+
 .mobile-drawer .lang-switch {
   text-align: center;
   padding: 0.75rem;
@@ -449,7 +455,6 @@ li {
   color: var(--text-primary);
   min-height: 100vh;
   min-height: 100svh;
-  box-sizing: border-box;
   padding-top: calc(var(--header-actual-height, 84px) + 3rem);
   padding-bottom: 3.5rem;
   display: flex;
@@ -538,10 +543,8 @@ html[lang="zh"] .hero-section .hero-tagline {
 .blob-mask-img {
   width: 100%;
   max-width: 520px;
-  height: auto;
   aspect-ratio: 480 / 380;
   object-fit: cover;
-  display: block;
   border-radius: 0;
   box-shadow: none;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20480%20380%22%3E%3Cpath%20d%3D%22M47.846%2C184.442c-87.942%2C134.709%2C80.073%2C196.702%2C186.331%2C196.702c104.494%2C0%2C222.582-39.417%2C222.582-160.557%20C456.758-91.25%2C198.783-46.776%2C47.846%2C184.442z%22%20fill%3D%22%23000000%22/%3E%3C/svg%3E");
@@ -567,7 +570,8 @@ html[lang="zh"] .hero-section .hero-tagline {
   margin-bottom: 2rem;
 }
 
-.page-hero {
+.page-hero,
+.move-hero {
   position: relative;
   overflow: visible;
   background-color: var(--bg-white);
@@ -576,12 +580,16 @@ html[lang="zh"] .hero-section .hero-tagline {
   background-repeat: no-repeat;
   background-position: left top;
   background-size: auto 520px;
-  color: var(--text-primary);
-  padding: 4.5rem 0 2.25rem;
   text-align: center;
 }
 
-.page-hero.has-swirl-bg {
+.page-hero {
+  color: var(--text-primary);
+  padding: 4.5rem 0 2.25rem;
+}
+
+.page-hero.has-swirl-bg,
+.move-hero.has-swirl-bg {
   background-image: none;
 }
 
@@ -604,7 +612,8 @@ html[lang="zh"] .hero-section .hero-tagline {
   fill: rgba(221, 194, 250, 0.26);
 }
 
-.page-hero .container {
+.page-hero .container,
+.move-hero .container {
   position: relative;
   z-index: 2;
 }
@@ -669,10 +678,10 @@ html[lang="zh"] .hero-section .hero-tagline {
   width: 100%;
 }
 
-.about-campus-map {
+.about-campus-map,
+.move-map-frame-wrap {
+  position: relative;
   width: 100%;
-  max-width: 540px;
-  height: 410px;
   border-radius: var(--border-radius-card);
   overflow: hidden;
   isolation: isolate;
@@ -680,8 +689,12 @@ html[lang="zh"] .hero-section .hero-tagline {
   background-color: #EAEAEA;
   border: 1px solid var(--border-light);
   box-shadow: var(--shadow-sm);
-  position: relative;
   z-index: 1;
+}
+
+.about-campus-map {
+  max-width: 540px;
+  height: 410px;
 }
 
 .about-campus-map .leaflet-tile-pane,
@@ -861,7 +874,16 @@ html[lang="zh"] .hero-section .hero-tagline {
   margin-bottom: 1.75rem;
 }
 
-/* Feature Box / Icon Box */
+/* Feature Box / Content Stack */
+.content-stack {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.content-stack .feature-box + .feature-box {
+  margin-top: 2rem;
+}
+
 .feature-box {
   background-color: var(--bg-white);
   padding: 2.5rem 2rem;
@@ -874,6 +896,101 @@ html[lang="zh"] .hero-section .hero-tagline {
 .feature-box h3, .feature-box h4 {
   color: var(--primary-color);
   margin-bottom: 1rem;
+}
+
+.feature-box .feature-box-heading-lg {
+  margin-bottom: 1.25rem;
+}
+
+.feature-box-desc {
+  margin-bottom: 1.25rem;
+}
+
+.feature-box-note {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.mission-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.belief-text {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+.belief-text p {
+  margin-bottom: 1.15rem;
+}
+
+.belief-text p:last-child {
+  margin-bottom: 0;
+}
+
+.belief-intro {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.belief-ordered-list {
+  padding-left: 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+}
+
+.belief-ordered-list li {
+  margin-bottom: 0.85rem;
+}
+
+.belief-ordered-list li:last-child {
+  margin-bottom: 0;
+}
+
+.core-value-item {
+  margin-bottom: 1.5rem;
+}
+
+.core-value-item:last-child {
+  margin-bottom: 0;
+}
+
+.feature-box .core-value-item h4 {
+  margin-bottom: 0.35rem;
+}
+
+.legal-box {
+  padding: 3rem 2.5rem;
+}
+
+.legal-box h2 {
+  color: var(--primary-color);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.legal-box h2:first-child {
+  margin-top: 0;
+}
+
+.legal-box p:last-child {
+  margin-bottom: 0;
+}
+
+.advisors-header {
+  margin: 5rem auto 2.5rem;
+}
+
+.staff-grid-advisors {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  max-width: 960px;
+  margin: 0 auto;
 }
 
 /* ==========================================================================
@@ -1177,11 +1294,9 @@ html[lang="zh"] .hero-section .hero-tagline {
 .pastor-welcome-img {
   width: 100%;
   max-width: 270px;
-  height: auto;
   border-radius: 16px;
   box-shadow: var(--shadow-md);
   object-fit: cover;
-  display: block;
   margin: 0 auto;
 }
 
@@ -1226,7 +1341,6 @@ html[lang="zh"] .hero-section .hero-tagline {
   object-fit: cover;
   border-radius: 12px;
   box-shadow: var(--shadow-sm);
-  display: block;
   margin-top: 0;
 }
 
@@ -1250,9 +1364,32 @@ html[lang="zh"] .hero-section .hero-tagline {
 
 .footer-logo {
   max-width: 190px;
-  height: auto;
   margin-bottom: 0.75rem;
-  display: block;
+}
+
+.footer-col .footer-brand-name {
+  margin-top: 0.75rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.footer-col .footer-detail {
+  font-size: 0.9rem;
+}
+
+.footer-col .footer-detail-sm {
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.footer-col .footer-detail-md {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.footer-col .footer-ext-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: underline;
 }
 
 .footer-col h5 {
@@ -1340,211 +1477,6 @@ html[lang="zh"] .hero-section .hero-tagline {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
-@media (max-width: 992px) {
-  .cards-grid-3 {
-    grid-template-columns: 1fr;
-    max-width: 550px;
-    margin: 0 auto;
-  }
-
-  .about-intro-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    text-align: center;
-  }
-
-  .about-campus-map {
-    max-width: 500px;
-    height: 370px;
-    margin: 0 auto;
-  }
-
-  .hero-container, .two-col-section {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .hero-img-col {
-    display: none;
-  }
-
-  .hero-section {
-    min-height: auto;
-    padding-top: calc(var(--header-actual-height, 84px) + 3.5rem);
-    padding-bottom: 4.5rem;
-  }
-
-  .home-swirl-right {
-    width: 78%;
-    height: 58%;
-  }
-
-  .home-swirl-left {
-    width: 72%;
-    height: 48%;
-  }
-
-  .hero-swirl-outer {
-    fill: rgba(235, 218, 253, 0.36);
-  }
-
-  .hero-swirl-inner {
-    fill: rgba(221, 194, 250, 0.28);
-  }
-
-  .footer-top {
-    grid-template-columns: 1.2fr 1fr;
-    gap: 2rem 2.5rem;
-  }
-
-  .main-nav, .header-actions {
-    display: none;
-  }
-
-  .mobile-toggle {
-    display: flex;
-  }
-}
-
-@media (max-width: 768px) {
-  .timeline-milestone {
-    grid-template-columns: 24px 1fr;
-    gap: 0.85rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .timeline-time-col {
-    grid-column: 2;
-    text-align: left;
-    margin-bottom: 0.5rem;
-    padding-top: 0;
-  }
-
-  .timeline-time-badge {
-    font-size: 1rem;
-    padding: 0.35rem 0.85rem;
-  }
-
-  .timeline-spine-col {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-
-  .timeline-cards-wrap {
-    grid-column: 2;
-  }
-
-  .timeline-node {
-    margin-top: 0.35rem;
-  }
-
-  .timeline-line {
-    top: 1.4rem;
-    bottom: -1.5rem;
-  }
-
-  .timeline-card {
-    padding: 1.1rem 1.25rem;
-  }
-
-  .welcome-sunday-section,
-  .connect-sunday-section {
-    padding: 2.5rem 0;
-  }
-
-  .fellowship-btns {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .fellowship-btns .btn {
-    text-align: center;
-  }
-
-  .pastor-welcome-card {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .pastor-welcome-img-wrap {
-    order: -1;
-  }
-
-  .pastor-welcome-img {
-    max-width: 220px;
-  }
-
-  .beyond-sundays-card {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    text-align: center;
-  }
-
-  .beyond-sundays-content {
-    text-align: center;
-  }
-
-  .beyond-sundays-content .section-title {
-    text-align: center;
-  }
-
-  .beyond-sundays-img {
-    height: 190px;
-  }
-}
-
-@media (max-width: 600px) {
-  h1 { font-size: 2.15rem; }
-  h2 { font-size: 1.65rem; }
-  .hero-title { font-size: 2.25rem; }
-
-  .home-swirl-right {
-    width: 88%;
-    height: 55%;
-  }
-
-  .home-swirl-left {
-    width: 82%;
-    height: 46%;
-  }
-
-  .site-footer {
-    padding: 2.25rem 0 1.5rem;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    padding-bottom: 1.75rem;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.75rem;
-  }
-
-  .footer-bottom div a {
-    margin: 0.5rem 0.75rem 0;
-    display: inline-block;
-  }
-
-  .page-hero {
-    padding: 3.25rem 0 1.65rem;
-  }
-
-  .page-hero + section {
-    padding-top: 1.65rem;
-  }
-
-  .feature-box {
-    padding: 1.75rem 1.5rem;
-  }
-}
-
-/* ==========================================================================
    Relocation / Move Announcement & Page Styles
    ========================================================================== */
 
@@ -1597,37 +1529,13 @@ html[lang="zh"] .hero-section .hero-tagline {
   --header-actual-height: 120px;
 }
 
-@media (max-width: 768px) {
-  .site-header.has-announcement {
-    --header-actual-height: 148px;
-  }
-}
-
 .site-header.banner-off {
   --header-actual-height: 84px !important;
 }
 
 /* Move Page Hero & Banner */
 .move-hero {
-  position: relative;
-  overflow: visible;
-  background-color: var(--bg-white);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 360'%3E%3Cpath fill='%23EBDAFD' fill-opacity='0.34' d='M286 0C264 58 226 96 185 128C143 160 108 214 69 262C42 296 18 322 0 336L0 0Z'/%3E%3Cpath fill='%23DDC2FA' fill-opacity='0.26' d='M198 0C181 46 150 78 116 108C82 138 47 184 0 218L0 0Z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: left top;
-  background-size: auto 520px;
   padding: 4rem 0 3rem;
-  text-align: center;
-}
-
-.move-hero.has-swirl-bg {
-  background-image: none;
-}
-
-.move-hero .container {
-  position: relative;
-  z-index: 2;
 }
 
 .move-hero-title {
@@ -1697,14 +1605,6 @@ html[lang="zh"] .lang-en { display: none !important; }
   text-align: left;
 }
 
-@media (max-width: 768px) {
-  .move-date-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.25rem 1.5rem;
-  }
-}
-
 .move-date-content h3 {
   font-size: 1.25rem;
   color: var(--primary-color);
@@ -1744,18 +1644,6 @@ html[lang="zh"] .lang-en { display: none !important; }
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-bottom: 3rem;
-}
-
-@media (max-width: 992px) {
-  .move-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .move-cards-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .move-info-card {
@@ -1799,6 +1687,10 @@ html[lang="zh"] .lang-en { display: none !important; }
   color: var(--primary-color);
 }
 
+.move-card-action {
+  margin-top: 1rem;
+}
+
 /* Route & Directions Section */
 .move-route-panel {
   background: var(--bg-white);
@@ -1814,12 +1706,6 @@ html[lang="zh"] .lang-en { display: none !important; }
   align-items: stretch;
   gap: 1.25rem;
   margin-bottom: 2rem;
-}
-
-@media (max-width: 768px) {
-  .move-route-compare {
-    flex-direction: column;
-  }
 }
 
 .route-stop {
@@ -1884,18 +1770,8 @@ html[lang="zh"] .lang-en { display: none !important; }
 
 /* Responsive Map Embed */
 .move-map-frame-wrap {
-  position: relative;
-  width: 100%;
   height: 380px;
-  border-radius: var(--border-radius-card);
-  overflow: hidden;
-  isolation: isolate;
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
-  background-color: #EAEAEA;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
   margin-bottom: 1.5rem;
-  z-index: 1;
 }
 
 .move-campus-map {
@@ -1908,4 +1784,232 @@ html[lang="zh"] .lang-en { display: none !important; }
   flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 992px) {
+  .cards-grid-3 {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+    margin: 0 auto;
+  }
+
+  .about-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .about-campus-map {
+    max-width: 500px;
+    height: 370px;
+    margin: 0 auto;
+  }
+
+  .hero-container, .two-col-section {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-img-col {
+    display: none;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding-top: calc(var(--header-actual-height, 84px) + 3.5rem);
+    padding-bottom: 4.5rem;
+  }
+
+  .home-swirl-right {
+    width: 78%;
+    height: 58%;
+  }
+
+  .home-swirl-left {
+    width: 72%;
+    height: 48%;
+  }
+
+  .hero-swirl-outer {
+    fill: rgba(235, 218, 253, 0.36);
+  }
+
+  .hero-swirl-inner {
+    fill: rgba(221, 194, 250, 0.28);
+  }
+
+  .footer-top {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem 2.5rem;
+  }
+
+  .main-nav, .header-actions {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .move-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header.has-announcement {
+    --header-actual-height: 148px;
+  }
+
+  .timeline-milestone {
+    grid-template-columns: 24px 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-time-col {
+    grid-column: 2;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    padding-top: 0;
+  }
+
+  .timeline-time-badge {
+    padding: 0.35rem 0.85rem;
+  }
+
+  .timeline-spine-col {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .timeline-cards-wrap {
+    grid-column: 2;
+  }
+
+  .timeline-node {
+    margin-top: 0.35rem;
+  }
+
+  .timeline-line {
+    top: 1.4rem;
+    bottom: -1.5rem;
+  }
+
+  .timeline-card {
+    padding: 1.1rem 1.25rem;
+  }
+
+  .welcome-sunday-section,
+  .connect-sunday-section {
+    padding: 2.5rem 0;
+  }
+
+  .fellowship-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fellowship-btns .btn {
+    text-align: center;
+  }
+
+  .pastor-welcome-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .pastor-welcome-img-wrap {
+    order: -1;
+  }
+
+  .pastor-welcome-img {
+    max-width: 220px;
+  }
+
+  .beyond-sundays-card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .beyond-sundays-content {
+    text-align: center;
+  }
+
+  .beyond-sundays-content .section-title {
+    text-align: center;
+  }
+
+  .beyond-sundays-img {
+    height: 190px;
+  }
+
+  .move-date-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .move-route-compare {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .move-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 2.15rem; }
+  h2 { font-size: 1.65rem; }
+  .hero-title { font-size: 2.25rem; }
+
+  .home-swirl-right {
+    width: 88%;
+    height: 55%;
+  }
+
+  .home-swirl-left {
+    width: 82%;
+    height: 46%;
+  }
+
+  .site-footer {
+    padding: 2.25rem 0 1.5rem;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .footer-bottom div a {
+    margin: 0.5rem 0.75rem 0;
+    display: inline-block;
+  }
+
+  .page-hero {
+    padding: 3.25rem 0 1.65rem;
+  }
+
+  .page-hero + section {
+    padding-top: 1.65rem;
+  }
+
+  .feature-box {
+    padding: 1.75rem 1.5rem;
+  }
 }

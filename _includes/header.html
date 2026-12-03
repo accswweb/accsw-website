@@ -1,0 +1,102 @@
+  <!-- Site Header -->
+  <header class="site-header{% if page.transparent_header %} transparent-header{% endif %}{% if page.show_announcement %} has-announcement{% endif %}">
+{% if page.show_announcement %}
+    <!-- Top Announcement Bar -->
+    <div class="announcement-banner">
+      <div class="container announcement-banner-inner">
+{% if page.lang == 'zh' %}
+        <span class="announcement-text">奧斯汀華人教會 – 西南將於 2027 年 1 月 17 日起搬遷至 Valley View Elementary！</span>
+        <a href="{{ '/move/' | relative_url }}" class="announcement-link">查看詳情與交通指引 &rarr;</a>
+{% else %}
+        <span class="announcement-text">Austin Chinese Church Southwest is moving Sunday services to Valley View Elementary starting January 17, 2027!</span>
+        <a href="{{ '/move/' | relative_url }}" class="announcement-link">Details &amp; Directions &rarr;</a>
+{% endif %}
+      </div>
+    </div>
+{% endif %}
+    <div class="container header-container">
+{% if page.lang == 'zh' %}
+      <a href="{{ '/zh/' | relative_url }}" class="logo-link">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="奧斯汀華人教會 – 西南">
+      </a>
+{% else %}
+      <a href="{{ '/en/' | relative_url }}" class="logo-link">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Austin Chinese Church Southwest">
+      </a>
+{% endif %}
+
+{% if page.bilingual %}
+      <!-- English Main Nav -->
+      <nav class="main-nav lang-en">
+        <ul class="nav-menu">
+{% include nav-links.html lang='en' %}
+        </ul>
+      </nav>
+
+      <!-- Chinese Main Nav -->
+      <nav class="main-nav lang-zh">
+        <ul class="nav-menu">
+{% include nav-links.html lang='zh' %}
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-switch" aria-label="Switch Language">
+          <span class="lang-en">中文</span>
+          <span class="lang-zh">English</span>
+        </button>
+        <a href="https://acc.churchcenter.com/giving" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span class="lang-en">GIVING</span>
+          <span class="lang-zh">奉獻</span>
+        </a>
+      </div>
+{% else %}
+      <nav class="main-nav">
+        <ul class="nav-menu">
+{% include nav-links.html lang=page.lang %}
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="{{ page.lang_switch_url | relative_url }}" class="lang-switch">{% if page.lang == 'zh' %}English{% else %}中文{% endif %}</a>
+        <a href="https://acc.churchcenter.com/giving" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{% if page.lang == 'zh' %}奉獻{% else %}GIVING{% endif %}</a>
+      </div>
+{% endif %}
+
+      <button type="button" class="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer">
+{% if page.bilingual %}
+    <ul class="nav-menu lang-en">
+{% include nav-links.html lang='en' %}
+    </ul>
+    <ul class="nav-menu lang-zh">
+{% include nav-links.html lang='zh' %}
+    </ul>
+    <div class="header-actions move-drawer-actions">
+      <button type="button" class="lang-switch">
+        <span class="lang-en">切換至中文</span>
+        <span class="lang-zh">Switch to English</span>
+      </button>
+      <a href="https://acc.churchcenter.com/giving" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <span class="lang-en">GIVING</span>
+        <span class="lang-zh">奉獻</span>
+      </a>
+    </div>
+{% else %}
+    <ul class="nav-menu">
+{% include nav-links.html lang=page.lang %}
+    </ul>
+    <div class="header-actions">
+      <a href="{{ page.lang_switch_url | relative_url }}" class="lang-switch">{% if page.lang == 'zh' %}English{% else %}中文{% endif %}</a>
+      <a href="https://acc.churchcenter.com/giving" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{% if page.lang == 'zh' %}奉獻{% else %}GIVING{% endif %}</a>
+    </div>
+{% endif %}
+  </div>

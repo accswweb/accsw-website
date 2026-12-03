@@ -3,33 +3,33 @@
  */
 
 (() => {
+  const isZhBrowser = () => (navigator.language || navigator.userLanguage || '').toLowerCase().startsWith('zh');
+
   // 1. Instant Language-Based Root Redirect (index.html -> zh/ or en/)
   if (document.documentElement.hasAttribute('data-lang-redirect')) {
-    const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-    window.location.replace(browserLang.startsWith('zh') ? 'zh/' : 'en/');
+    window.location.replace(isZhBrowser() ? 'zh/' : 'en/');
     return;
   }
 
-  // 2. Standard Page Initialization
-  document.addEventListener('DOMContentLoaded', () => {
-    const createSwirlSvg = (className, viewBox, preserveAspectRatio, paths) => {
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('class', className);
-      svg.setAttribute('viewBox', viewBox);
-      svg.setAttribute('preserveAspectRatio', preserveAspectRatio);
-      svg.setAttribute('aria-hidden', 'true');
+  const createSwirlSvg = (className, viewBox, preserveAspectRatio, paths) => {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', className);
+    svg.setAttribute('viewBox', viewBox);
+    svg.setAttribute('preserveAspectRatio', preserveAspectRatio);
+    svg.setAttribute('aria-hidden', 'true');
 
-      paths.forEach(([pathClass, d]) => {
-        const path = document.createElementNS(svgNS, 'path');
-        path.setAttribute('class', pathClass);
-        path.setAttribute('d', d);
-        svg.appendChild(path);
-      });
+    paths.forEach(([pathClass, d]) => {
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('class', pathClass);
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+    });
 
-      return svg;
-    };
+    return svg;
+  };
 
+  const initSwirlBackgrounds = () => {
     // Homepage Top Flow (Hero + Hope Section) Two-Sided Purple Swirl Renderer
     document.querySelectorAll('.home-top-flow').forEach((flow) => {
       if (flow.querySelector('.home-swirl-right')) return;
@@ -79,44 +79,44 @@
       subHero.insertBefore(leftSvg, subHero.firstChild);
       subHero.classList.add('has-swirl-bg');
     });
+  };
 
-    const header = document.querySelector('.site-header');
+  const initMobileNav = (header) => {
     const mobileToggle = document.querySelector('.mobile-toggle');
     const mobileDrawer = document.querySelector('.mobile-drawer');
+    if (!mobileToggle || !mobileDrawer) return;
 
-    // Mobile Navigation Toggle
-    if (mobileToggle && mobileDrawer) {
-      const closeDrawer = () => {
-        mobileToggle.classList.remove('active');
-        mobileDrawer.classList.remove('active');
-        if (header) header.classList.remove('drawer-open');
-        document.body.style.overflow = '';
-      };
+    const closeDrawer = () => {
+      mobileToggle.classList.remove('active');
+      mobileDrawer.classList.remove('active');
+      if (header) header.classList.remove('drawer-open');
+      document.body.style.overflow = '';
+    };
 
-      mobileToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isActive = mobileToggle.classList.toggle('active');
-        mobileDrawer.classList.toggle('active', isActive);
-        if (header) header.classList.toggle('drawer-open', isActive);
-        document.body.style.overflow = isActive ? 'hidden' : '';
-      });
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isActive = mobileToggle.classList.toggle('active');
+      mobileDrawer.classList.toggle('active', isActive);
+      if (header) header.classList.toggle('drawer-open', isActive);
+      document.body.style.overflow = isActive ? 'hidden' : '';
+    });
 
-      mobileDrawer.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', closeDrawer);
-      });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
 
-      document.addEventListener('click', (e) => {
-        if (
-          mobileDrawer.classList.contains('active') &&
-          !mobileDrawer.contains(e.target) &&
-          !mobileToggle.contains(e.target)
-        ) {
-          closeDrawer();
-        }
-      });
-    }
+    document.addEventListener('click', (e) => {
+      if (
+        mobileDrawer.classList.contains('active') &&
+        !mobileDrawer.contains(e.target) &&
+        !mobileToggle.contains(e.target)
+      ) {
+        closeDrawer();
+      }
+    });
+  };
 
-    // External Links: Ensure target="_blank" and rel="noopener noreferrer"
+  const initExternalLinks = () => {
     const currentHost = window.location.hostname;
     document.querySelectorAll('a[href^="http://"], a[href^="https://"], a[href^="//"]').forEach((link) => {
       try {
@@ -127,217 +127,231 @@
         }
       } catch (e) {}
     });
+  };
 
-    // Header Dynamic Height & Scroll State Management
-    if (header) {
-      const updateHeaderHeight = () => {
-        document.documentElement.style.setProperty('--header-actual-height', `${header.offsetHeight}px`);
-      };
+  const initHeader = (header) => {
+    if (!header) return;
 
-      const updateHeaderState = () => {
-        header.classList.toggle('scrolled', window.scrollY > 20);
-      };
+    const updateHeaderHeight = () => {
+      document.documentElement.style.setProperty('--header-actual-height', `${header.offsetHeight}px`);
+    };
 
-      updateHeaderState();
+    const updateHeaderState = () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    };
+
+    updateHeaderState();
+    updateHeaderHeight();
+
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+    window.addEventListener('resize', updateHeaderHeight, { passive: true });
+    window.addEventListener('orientationchange', updateHeaderHeight, { passive: true });
+    window.addEventListener('load', updateHeaderHeight);
+
+    window.toggleAnnouncementBanner = (show) => {
+      if (!document.querySelector('.announcement-banner')) return;
+      const willShow = typeof show === 'boolean' ? show : header.classList.contains('banner-off');
+      header.classList.toggle('banner-off', !willShow);
       updateHeaderHeight();
+    };
+  };
 
-      window.addEventListener('scroll', updateHeaderState, { passive: true });
-      window.addEventListener('resize', updateHeaderHeight, { passive: true });
-      window.addEventListener('orientationchange', updateHeaderHeight, { passive: true });
-      window.addEventListener('load', updateHeaderHeight);
-
-      window.toggleAnnouncementBanner = (show) => {
-        if (!document.querySelector('.announcement-banner')) return;
-        const willShow = typeof show === 'boolean' ? show : header.classList.contains('banner-off');
-        header.classList.toggle('banner-off', !willShow);
-        updateHeaderHeight();
-      };
-    }
-
-    // Bilingual Page Language Switcher (/move/)
+  const initMoveLanguageSwitcher = () => {
     const btnLangEn = document.getElementById('btnLangEn');
     const btnLangZh = document.getElementById('btnLangZh');
-    if (btnLangEn && btnLangZh) {
-      const setLanguage = (lang) => {
-        const isZh = lang === 'zh';
-        document.documentElement.lang = isZh ? 'zh' : 'en';
-        btnLangZh.classList.toggle('active', isZh);
-        btnLangEn.classList.toggle('active', !isZh);
-        try {
-          localStorage.setItem('accsw_move_lang', isZh ? 'zh' : 'en');
-        } catch (e) {}
-      };
+    if (!btnLangEn || !btnLangZh) return;
 
-      const toggleLanguage = () => {
-        setLanguage(document.documentElement.lang === 'zh' ? 'en' : 'zh');
-      };
-
-      btnLangEn.addEventListener('click', () => setLanguage('en'));
-      btnLangZh.addEventListener('click', () => setLanguage('zh'));
-      document.querySelectorAll('button.lang-switch').forEach((btn) => {
-        btn.addEventListener('click', toggleLanguage);
-      });
-
-      const urlParams = new URLSearchParams(window.location.search);
-      const paramLang = urlParams.get('lang');
-      const hash = (window.location.hash || '').toLowerCase();
-      let storedLang = null;
+    const setLanguage = (lang) => {
+      const isZh = lang === 'zh';
+      document.documentElement.lang = isZh ? 'zh' : 'en';
+      btnLangZh.classList.toggle('active', isZh);
+      btnLangEn.classList.toggle('active', !isZh);
       try {
-        storedLang = localStorage.getItem('accsw_move_lang');
+        localStorage.setItem('accsw_move_lang', isZh ? 'zh' : 'en');
       } catch (e) {}
+    };
 
-      if (paramLang === 'zh' || hash.includes('zh') || storedLang === 'zh') {
-        setLanguage('zh');
-      } else if (paramLang === 'en' || hash.includes('en') || storedLang === 'en') {
-        setLanguage('en');
-      } else {
-        const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-        setLanguage(browserLang.startsWith('zh') ? 'zh' : 'en');
-      }
+    const toggleLanguage = () => {
+      setLanguage(document.documentElement.lang === 'zh' ? 'en' : 'zh');
+    };
+
+    btnLangEn.addEventListener('click', () => setLanguage('en'));
+    btnLangZh.addEventListener('click', () => setLanguage('zh'));
+    document.querySelectorAll('button.lang-switch').forEach((btn) => {
+      btn.addEventListener('click', toggleLanguage);
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramLang = urlParams.get('lang');
+    const hash = (window.location.hash || '').toLowerCase();
+    let storedLang = null;
+    try {
+      storedLang = localStorage.getItem('accsw_move_lang');
+    } catch (e) {}
+
+    if (paramLang === 'zh' || hash.includes('zh') || storedLang === 'zh') {
+      setLanguage('zh');
+    } else if (paramLang === 'en' || hash.includes('en') || storedLang === 'en') {
+      setLanguage('en');
+    } else {
+      setLanguage(isZhBrowser() ? 'zh' : 'en');
     }
+  };
 
-    // Minimal Black & White Google Maps (About Page & Move Page)
+  const initCampusMaps = () => {
     const aboutMapEl = document.getElementById('about-campus-map');
     const moveMapEl = document.getElementById('move-campus-map');
-    if (aboutMapEl || moveMapEl) {
-      const starSvg =
-        '<svg class="campus-map-star" viewBox="0 0 36 36" aria-hidden="true">' +
-        '<polygon points="18,2 22.4,12.8 34,13.6 25,21.2 27.9,32.6 18,26.3 8.1,32.6 11,21.2 2,13.6 13.6,12.8" fill="#642992" stroke="#1E1E1E" stroke-width="1.4" stroke-linejoin="round"/>' +
-        '</svg>';
+    if (!aboutMapEl && !moveMapEl) return;
 
-      const createStyledMap = (container) => {
-        const map = window.L.map(container, {
-          zoomControl: false,
-          scrollWheelZoom: false,
-          attributionControl: true,
-        });
+    const starSvg =
+      '<svg class="campus-map-star" viewBox="0 0 36 36" aria-hidden="true">' +
+      '<polygon points="18,2 22.4,12.8 34,13.6 25,21.2 27.9,32.6 18,26.3 8.1,32.6 11,21.2 2,13.6 13.6,12.8" fill="#642992" stroke="#1E1E1E" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '</svg>';
 
-        if (map.attributionControl) {
-          map.attributionControl.setPrefix(false);
-        }
+    const createStyledMap = (container) => {
+      const map = window.L.map(container, {
+        zoomControl: false,
+        scrollWheelZoom: false,
+        attributionControl: true,
+      });
 
-        container.addEventListener('click', () => map.scrollWheelZoom.enable());
-        container.addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
-
-        window.L.tileLayer(
-          'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&apistyle=s.e:l%7Cp.v:off%2Cs.e:g%7Cp.s:-100%2Cs.t:6%7Cs.e:g%7Cp.c:%23c4d7ea',
-          {
-            subdomains: '0123',
-            maxZoom: 18,
-            minZoom: 9,
-            attribution: 'Map data &copy; <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Google</a>',
-          }
-        ).addTo(map);
-
-        return map;
-      };
-
-      const addCampusMarker = (map, item) => {
-        const eyebrowHtml = item.eyebrow ? `<span class="campus-map-eyebrow">${item.eyebrow}</span>` : '';
-        const subHtml = item.sub ? `<span class="campus-map-sub">${item.sub}</span>` : '';
-        const html =
-          `<a class="campus-map-marker" href="${item.url}" target="_blank" rel="noopener noreferrer">` +
-          starSvg +
-          `<span class="campus-map-label">` +
-          eyebrowHtml +
-          `<span class="campus-map-title">${item.title}</span>` +
-          subHtml +
-          `</span>` +
-          `</a>`;
-
-        const icon = window.L.divIcon({
-          className: 'campus-map-icon',
-          html,
-          iconSize: [0, 0],
-          iconAnchor: [0, 0],
-        });
-
-        window.L.marker(item.coords, { icon }).addTo(map);
-      };
-
-      const initMaps = () => {
-        if (!window.L) return;
-
-        if (aboutMapEl) {
-          const isZh = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
-          const map = createStyledMap(aboutMapEl);
-          const campuses = [
-            {
-              coords: [30.371068, -97.6675702],
-              eyebrow: isZh ? '奧斯汀華人教會' : 'Austin Chinese Church',
-              title: isZh ? '主堂區' : 'Main Campus',
-              sub: '',
-              url: 'https://goo.gl/maps/uURzsBEcegnbRWWK6',
-            },
-            {
-              coords: [30.289556, -97.801686],
-              eyebrow: isZh ? '奧斯汀華人教會' : 'Austin Chinese Church',
-              title: isZh ? '西南區' : 'Southwest Campus',
-              sub: 'Cedar Creek Elementary',
-              url: 'https://goo.gl/maps/671dHTtcB1BxRE528',
-            },
-          ];
-
-          campuses.forEach((c) => addCampusMarker(map, c));
-
-          const bounds = window.L.latLngBounds(campuses.map((c) => c.coords));
-          const fitAboutMap = () => {
-            const isNarrow = aboutMapEl.offsetWidth < 420;
-            map.fitBounds(bounds, {
-              paddingTopLeft: [isNarrow ? 32 : 48, 52],
-              paddingBottomRight: [isNarrow ? 185 : 225, 52],
-              animate: false,
-            });
-          };
-
-          fitAboutMap();
-          window.addEventListener('resize', () => {
-            map.invalidateSize();
-            fitAboutMap();
-          }, { passive: true });
-        }
-
-        if (moveMapEl) {
-          const map = createStyledMap(moveMapEl);
-          const valleyViewCoords = [30.28102, -97.82671];
-
-          addCampusMarker(map, {
-            coords: valleyViewCoords,
-            eyebrow: '<span class="lang-en">Austin Chinese Church</span><span class="lang-zh">奧斯汀華人教會</span>',
-            title: '<span class="lang-en">New Southwest Campus</span><span class="lang-zh">西南區新聚會地點</span>',
-            sub: 'Valley View Elementary',
-            url: 'https://www.google.com/maps/search/?api=1&query=Valley+View+Elementary+School+1201+S+Capital+of+Texas+Hwy+Austin+TX+78746',
-          });
-
-          const centerMoveMap = () => {
-            map.setView(valleyViewCoords, 13, { animate: false });
-            map.panBy([95, 0], { animate: false });
-          };
-
-          centerMoveMap();
-          window.addEventListener('resize', () => {
-            map.invalidateSize();
-            centerMoveMap();
-          }, { passive: true });
-        }
-      };
-
-      if (window.L) {
-        initMaps();
-      } else {
-        if (!document.querySelector('link[href*="leaflet.css"]')) {
-          const link = document.createElement('link');
-          link.rel = 'stylesheet';
-          link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-          link.crossOrigin = '';
-          document.head.appendChild(link);
-        }
-        const script = document.createElement('script');
-        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-        script.crossOrigin = '';
-        script.onload = initMaps;
-        document.head.appendChild(script);
+      if (map.attributionControl) {
+        map.attributionControl.setPrefix(false);
       }
+
+      container.addEventListener('click', () => map.scrollWheelZoom.enable());
+      container.addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
+
+      window.L.tileLayer(
+        'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&apistyle=s.e:l%7Cp.v:off%2Cs.e:g%7Cp.s:-100%2Cs.t:6%7Cs.e:g%7Cp.c:%23c4d7ea',
+        {
+          subdomains: '0123',
+          maxZoom: 18,
+          minZoom: 9,
+          attribution: 'Map data &copy; <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Google</a>',
+        }
+      ).addTo(map);
+
+      return map;
+    };
+
+    const addCampusMarker = (map, item) => {
+      const eyebrowHtml = item.eyebrow ? `<span class="campus-map-eyebrow">${item.eyebrow}</span>` : '';
+      const subHtml = item.sub ? `<span class="campus-map-sub">${item.sub}</span>` : '';
+      const html =
+        `<a class="campus-map-marker" href="${item.url}" target="_blank" rel="noopener noreferrer">` +
+        starSvg +
+        '<span class="campus-map-label">' +
+        eyebrowHtml +
+        `<span class="campus-map-title">${item.title}</span>` +
+        subHtml +
+        '</span>' +
+        '</a>';
+
+      const icon = window.L.divIcon({
+        className: 'campus-map-icon',
+        html,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+
+      window.L.marker(item.coords, { icon }).addTo(map);
+    };
+
+    const initMaps = () => {
+      if (!window.L) return;
+
+      if (aboutMapEl) {
+        const isZh = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
+        const map = createStyledMap(aboutMapEl);
+        const campuses = [
+          {
+            coords: [30.371068, -97.6675702],
+            eyebrow: isZh ? '奧斯汀華人教會' : 'Austin Chinese Church',
+            title: isZh ? '主堂區' : 'Main Campus',
+            sub: '',
+            url: 'https://goo.gl/maps/uURzsBEcegnbRWWK6',
+          },
+          {
+            coords: [30.289556, -97.801686],
+            eyebrow: isZh ? '奧斯汀華人教會' : 'Austin Chinese Church',
+            title: isZh ? '西南區' : 'Southwest Campus',
+            sub: 'Cedar Creek Elementary',
+            url: 'https://goo.gl/maps/671dHTtcB1BxRE528',
+          },
+        ];
+
+        campuses.forEach((c) => addCampusMarker(map, c));
+
+        const bounds = window.L.latLngBounds(campuses.map((c) => c.coords));
+        const fitAboutMap = () => {
+          const isNarrow = aboutMapEl.offsetWidth < 420;
+          map.fitBounds(bounds, {
+            paddingTopLeft: [isNarrow ? 32 : 48, 52],
+            paddingBottomRight: [isNarrow ? 185 : 225, 52],
+            animate: false,
+          });
+        };
+
+        fitAboutMap();
+        window.addEventListener('resize', () => {
+          map.invalidateSize();
+          fitAboutMap();
+        }, { passive: true });
+      }
+
+      if (moveMapEl) {
+        const map = createStyledMap(moveMapEl);
+        const valleyViewCoords = [30.28102, -97.82671];
+
+        addCampusMarker(map, {
+          coords: valleyViewCoords,
+          eyebrow: '<span class="lang-en">Austin Chinese Church</span><span class="lang-zh">奧斯汀華人教會</span>',
+          title: '<span class="lang-en">New Southwest Campus</span><span class="lang-zh">西南區新聚會地點</span>',
+          sub: 'Valley View Elementary',
+          url: 'https://www.google.com/maps/search/?api=1&query=Valley+View+Elementary+School+1201+S+Capital+of+Texas+Hwy+Austin+TX+78746',
+        });
+
+        const centerMoveMap = () => {
+          map.setView(valleyViewCoords, 13, { animate: false });
+          map.panBy([95, 0], { animate: false });
+        };
+
+        centerMoveMap();
+        window.addEventListener('resize', () => {
+          map.invalidateSize();
+          centerMoveMap();
+        }, { passive: true });
+      }
+    };
+
+    if (window.L) {
+      initMaps();
+      return;
     }
+
+    if (!document.querySelector('link[href*="leaflet.css"]')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      link.crossOrigin = '';
+      document.head.appendChild(link);
+    }
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.crossOrigin = '';
+    script.onload = initMaps;
+    document.head.appendChild(script);
+  };
+
+  // 2. Standard Page Initialization
+  document.addEventListener('DOMContentLoaded', () => {
+    const header = document.querySelector('.site-header');
+    initSwirlBackgrounds();
+    initMobileNav(header);
+    initExternalLinks();
+    initHeader(header);
+    initMoveLanguageSwitcher();
+    initCampusMaps();
   });
 })();

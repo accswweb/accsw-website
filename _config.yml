@@ -1,0 +1,6 @@
+title: Austin Chinese Church Southwest
+url: "https://www.accsw.org"
+baseurl: ""
+
+exclude:
+  - README.md

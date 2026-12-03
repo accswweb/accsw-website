@@ -1,0 +1,122 @@
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+{% if page.bilingual %}
+      <div class="footer-col">
+        <img src="{{ '/assets/images/logo-white.png' | relative_url }}" alt="Austin Chinese Church Southwest" class="footer-logo">
+        <p class="footer-brand-name">
+          <span class="lang-en">Austin Chinese Church Southwest</span>
+          <span class="lang-zh">奧斯汀華人教會 – 西南</span>
+        </p>
+        <p class="footer-detail-sm"><a href="https://goo.gl/maps/671dHTtcB1BxRE528" target="_blank" rel="noopener noreferrer">Cedar Creek Elementary School<br>3301 Pinnacle Rd, Austin, TX 78746</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h5>
+          <span class="lang-en">Worship with Us</span>
+          <span class="lang-zh">主日聚會</span>
+        </h5>
+        <p>
+          <strong class="lang-en">Sunday Schedule:</strong>
+          <strong class="lang-zh">主日時間表:</strong>
+        </p>
+        <p class="footer-detail">
+          <span class="lang-en">10:00 AM – 11:00 AM<br>Adult Bible Fellowship &amp; Youth/Children's Sunday School</span>
+          <span class="lang-zh">10:00 AM – 11:00 AM<br>成人主日學, 兒童主日學, 青少年節目</span>
+        </p>
+        <p class="footer-detail-md">
+          <span class="lang-en">11:15 AM – 12:35 PM<br>Sunday Worship Service<br>(Bilingual / Chinese &amp; English)</span>
+          <span class="lang-zh">11:15 AM – 12:35 PM<br>主日崇拜<br>(中英文雙語詩歌敬拜與講道信息)</span>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h5>
+          <span class="lang-en">Contact Us</span>
+          <span class="lang-zh">聯絡我們</span>
+        </h5>
+        <p class="footer-detail">
+          <span class="lang-en">Phone: </span>
+          <span class="lang-zh">電話: </span>
+          <a href="tel:5123398675">(512) 339-8675</a>
+        </p>
+        <p class="footer-detail-sm">
+          Email: <a href="mailto:contact@austinchinesechurch.org">contact@austinchinesechurch.org</a>
+        </p>
+        <p class="footer-detail-md">
+          <a href="https://austinchinesechurch.org" target="_blank" rel="noopener noreferrer" class="footer-ext-link">
+            <span class="lang-en">ACC Main Campus &rarr;</span>
+            <span class="lang-zh">奧斯汀華人教會本部 &rarr;</span>
+          </a>
+        </p>
+      </div>
+{% elsif page.lang == 'zh' %}
+      <div class="footer-col">
+        <img src="{{ '/assets/images/logo-white.png' | relative_url }}" alt="奧斯汀華人教會 – 西南" class="footer-logo">
+        <p class="footer-brand-name">奧斯汀華人教會 – 西南</p>
+        <p class="footer-detail-sm"><a href="https://goo.gl/maps/671dHTtcB1BxRE528" target="_blank" rel="noopener noreferrer">Cedar Creek Elementary School<br>3301 Pinnacle Rd, Austin, TX 78746</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h5>主日聚會</h5>
+        <p><strong>主日時間表:</strong></p>
+        <p class="footer-detail">10:00 AM – 11:00 AM<br>成人主日學, 兒童主日學, 青少年節目</p>
+        <p class="footer-detail-md">11:15 AM – 12:35 PM<br>主日崇拜<br>(中英文雙語詩歌敬拜與講道信息)</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>聯絡我們</h5>
+        <p class="footer-detail">電話: <a href="tel:5123398675">(512) 339-8675</a></p>
+        <p class="footer-detail-sm">Email: <a href="mailto:contact@austinchinesechurch.org">contact@austinchinesechurch.org</a></p>
+        <p class="footer-detail-md"><a href="https://austinchinesechurch.org" target="_blank" rel="noopener noreferrer" class="footer-ext-link">奧斯汀華人教會本部 &rarr;</a></p>
+      </div>
+{% else %}
+      <div class="footer-col">
+        <img src="{{ '/assets/images/logo-white.png' | relative_url }}" alt="Austin Chinese Church Southwest" class="footer-logo">
+        <p class="footer-brand-name">Austin Chinese Church Southwest</p>
+        <p class="footer-detail-sm"><a href="https://goo.gl/maps/671dHTtcB1BxRE528" target="_blank" rel="noopener noreferrer">Cedar Creek Elementary School<br>3301 Pinnacle Rd, Austin, TX 78746</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Worship with Us</h5>
+        <p><strong>Sunday Schedule:</strong></p>
+        <p class="footer-detail">10:00 AM – 11:00 AM<br>Adult Bible Fellowship &amp; Youth/Children's Sunday School</p>
+        <p class="footer-detail-md">11:15 AM – 12:35 PM<br>Sunday Worship Service<br>(Bilingual / Chinese &amp; English)</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        <p class="footer-detail">Phone: <a href="tel:5123398675">(512) 339-8675</a></p>
+        <p class="footer-detail-sm">Email: <a href="mailto:contact@austinchinesechurch.org">contact@austinchinesechurch.org</a></p>
+        <p class="footer-detail-md"><a href="https://austinchinesechurch.org" target="_blank" rel="noopener noreferrer" class="footer-ext-link">ACC Main Campus &rarr;</a></p>
+      </div>
+{% endif %}
+    </div>
+
+    <div class="container footer-bottom">
+{% if page.bilingual %}
+      <div>
+        <span class="lang-en">Copyright &copy; 2026 Austin Chinese Church. All Rights Reserved.</span>
+        <span class="lang-zh">版權所有 &copy; 2026 奧斯汀華人教會。保留所有權利。</span>
+      </div>
+      <div>
+        <a href="{{ '/en/legal/' | relative_url }}" class="lang-en">Notices</a>
+        <a href="{{ '/en/legal/' | relative_url }}" class="lang-zh">聲明與條款</a>
+      </div>
+{% elsif page.lang == 'zh' %}
+      <div>
+        Copyright &copy; 2026 奧斯汀華人教會. 版權所有.
+      </div>
+      <div>
+        <a href="{{ '/en/legal/' | relative_url }}">Notices</a>
+      </div>
+{% else %}
+      <div>
+        Copyright &copy; 2026 Austin Chinese Church. All Rights Reserved.
+      </div>
+      <div>
+        <a href="{{ '/en/legal/' | relative_url }}">Notices</a>
+      </div>
+{% endif %}
+    </div>
+  </footer>
