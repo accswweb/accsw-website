@@ -303,7 +303,7 @@
 
       if (moveMapEl) {
         const map = createStyledMap(moveMapEl);
-        const valleyViewCoords = [30.28102, -97.82671];
+        const valleyViewCoords = [30.2825538, -97.8203092];
 
         addCampusMarker(map, {
           coords: valleyViewCoords,
