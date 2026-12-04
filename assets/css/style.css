@@ -1743,6 +1743,20 @@ html[lang="zh"] .lang-en { display: none !important; }
   height: 100%;
 }
 
+.move-site-map {
+  margin: 0 0 1.5rem;
+  border-radius: var(--border-radius-card);
+  overflow: hidden;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.move-site-map img {
+  width: 100%;
+  height: auto;
+}
+
 .move-actions-group {
   display: flex;
   flex-wrap: wrap;
