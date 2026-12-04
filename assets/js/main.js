@@ -309,7 +309,7 @@
           eyebrow: '<span class="lang-en">Austin Chinese Church</span><span class="lang-zh">奧斯汀華人教會</span>',
           title: '<span class="lang-en">New Southwest Campus</span><span class="lang-zh">西南區新聚會地點</span>',
           sub: 'Valley View Elementary',
-          url: 'https://www.google.com/maps/search/?api=1&query=Valley+View+Elementary+School+1201+S+Capital+of+Texas+Hwy+Austin+TX+78746',
+          url: 'https://maps.app.goo.gl/urdmP4DkG8jfTWev7',
         });
 
         const centerMoveMap = () => {
