@@ -1649,11 +1649,22 @@ html[lang="zh"] .lang-en { display: none !important; }
 .move-info-card {
   background: var(--bg-white);
   border: 1px solid var(--border-light);
+  border-top: 4px solid var(--primary-color);
   border-radius: var(--border-radius-card);
   padding: 1.75rem 1.5rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.move-info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.move-hero + .section {
+  padding-top: 3rem;
 }
 
 .move-card-header {
@@ -1732,10 +1743,34 @@ html[lang="zh"] .lang-en { display: none !important; }
   line-height: 1.45;
 }
 
-/* Responsive Map Embed */
+/* Map pair: area overview + campus layout */
+.move-maps-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.move-map-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+
+.move-map-caption {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary-color);
+  margin-bottom: 0.65rem;
+  text-align: center;
+}
+
 .move-map-frame-wrap {
-  height: 380px;
-  margin-bottom: 1.5rem;
+  flex: 1;
+  min-height: 320px;
 }
 
 .move-campus-map {
@@ -1744,7 +1779,7 @@ html[lang="zh"] .lang-en { display: none !important; }
 }
 
 .move-site-map {
-  margin: 0 0 1.5rem;
+  aspect-ratio: 3 / 2;
   border-radius: var(--border-radius-card);
   overflow: hidden;
   background-color: var(--bg-white);
@@ -1754,7 +1789,14 @@ html[lang="zh"] .lang-en { display: none !important; }
 
 .move-site-map img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .move-maps-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .move-actions-group {

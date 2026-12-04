@@ -169,16 +169,29 @@ title: "Upcoming Campus Move / 聚會地點搬遷公告 – Austin Chinese Churc
           <div class="route-stop-addr">1201 S Capital of Texas Hwy, Austin, TX 78746</div>
         </div>
 
-        <!-- Map Embed -->
-        <div class="move-map-frame-wrap">
-          <div id="move-campus-map" class="move-campus-map" role="region" aria-label="Valley View Elementary School Location Map"></div>
-        </div>
+        <!-- Map Embeds: area overview and campus layout, side by side on desktop -->
+        <div class="move-maps-grid">
+          <figure class="move-map-card">
+            <figcaption class="move-map-caption">
+              <span class="lang-en">Area Overview</span>
+              <span class="lang-zh">位置總覽</span>
+            </figcaption>
+            <div class="move-map-frame-wrap">
+              <div id="move-campus-map" class="move-campus-map" role="region" aria-label="Valley View Elementary School Location Map"></div>
+            </div>
+          </figure>
 
-        <!-- Simplified Campus Map -->
-        <figure class="move-site-map">
-          <img class="lang-en" src="{{ '/assets/images/valley-view-map.png' | relative_url }}" alt="Simplified map showing the route from S Capital of Texas Hwy (360) and Lost Creek Blvd to Valley View Elementary, with parking areas and the Southwest Campus building highlighted" loading="lazy">
-          <img class="lang-zh" src="{{ '/assets/images/valley-view-map.png' | relative_url }}" alt="簡易地圖：從 S Capital of Texas Hwy (360) 與 Lost Creek Blvd 前往 Valley View Elementary，標示停車區與奧斯汀華人教會西南堂所在建築" loading="lazy">
-        </figure>
+          <figure class="move-map-card">
+            <figcaption class="move-map-caption">
+              <span class="lang-en">Campus Layout</span>
+              <span class="lang-zh">校園平面圖</span>
+            </figcaption>
+            <div class="move-site-map">
+              <img class="lang-en" src="{{ '/assets/images/valley-view-map.png' | relative_url }}" alt="Simplified map showing the route from S Capital of Texas Hwy (360) and Lost Creek Blvd to Valley View Elementary, with parking areas and the Southwest Campus building highlighted" loading="lazy">
+              <img class="lang-zh" src="{{ '/assets/images/valley-view-map.png' | relative_url }}" alt="簡易地圖：從 S Capital of Texas Hwy (360) 與 Lost Creek Blvd 前往 Valley View Elementary，標示停車區與奧斯汀華人教會西南堂所在建築" loading="lazy">
+            </div>
+          </figure>
+        </div>
 
         <!-- Navigation Buttons -->
         <div class="move-actions-group">
