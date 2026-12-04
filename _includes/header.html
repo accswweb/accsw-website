@@ -1,6 +1,10 @@
   <!-- Site Header -->
-  <header class="site-header{% if page.transparent_header %} transparent-header{% endif %}{% if page.show_announcement %} has-announcement{% endif %}">
-{% if page.show_announcement %}
+{% assign show_banner = true %}
+{% if page.url == '/move/' or page.hide_announcement %}
+  {% assign show_banner = false %}
+{% endif %}
+  <header class="site-header{% if page.transparent_header %} transparent-header{% endif %}{% if show_banner %} has-announcement{% endif %}">
+{% if show_banner %}
     <!-- Top Announcement Bar -->
     <div class="announcement-banner">
       <div class="container announcement-banner-inner">

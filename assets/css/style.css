@@ -1598,13 +1598,14 @@ html[lang="zh"] .lang-en { display: none !important; }
 
 .move-date-badge {
   display: inline-block;
-  background-color: var(--primary-color);
-  color: #FFFFFF;
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.3px;
-  padding: 0.5rem 1.15rem;
+  background-color: rgba(100, 41, 146, 0.08);
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  padding: 0.5rem 1.25rem;
   border-radius: var(--border-radius-pill);
+  border: 1px solid rgba(100, 41, 146, 0.2);
   white-space: nowrap;
 }
 
