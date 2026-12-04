@@ -61,8 +61,8 @@
       flow.classList.add('has-swirl-bg');
     });
 
-    // Subpage Hero Subtle Purple Swirl Background Renderer (.page-hero & .move-hero)
-    document.querySelectorAll('.page-hero, .move-hero').forEach((subHero) => {
+    // Subpage Hero Subtle Purple Swirl Background Renderer
+    document.querySelectorAll('.page-hero').forEach((subHero) => {
       if (subHero.querySelector('.page-swirl-left')) return;
 
       const leftSvg = createSwirlSvg('page-swirl-left', '0 0 460 360', 'xMinYMin meet', [
@@ -169,6 +169,7 @@
       try {
         localStorage.setItem('accsw_move_lang', isZh ? 'zh' : 'en');
       } catch (e) {}
+      window.dispatchEvent(new Event('accsw:langchange'));
     };
 
     const toggleLanguage = () => {
@@ -314,10 +315,13 @@
 
         const centerMoveMap = () => {
           map.setView(valleyViewCoords, 13, { animate: false });
-          map.panBy([95, 0], { animate: false });
+          const markerEl = moveMapEl.querySelector('.campus-map-marker');
+          const offset = markerEl ? Math.round(markerEl.offsetWidth / 2 - 17) : 105;
+          map.panBy([offset, 0], { animate: false });
         };
 
         centerMoveMap();
+        window.addEventListener('accsw:langchange', centerMoveMap);
         window.addEventListener('resize', () => {
           map.invalidateSize();
           centerMoveMap();
