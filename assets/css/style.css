@@ -1535,7 +1535,8 @@ html[lang="zh"] .lang-en { display: none !important; }
   color: var(--primary-color);
 }
 
-.move-lang-btn.active {
+html:not([lang="zh"]) #btnLangEn,
+html[lang="zh"] #btnLangZh {
   background-color: var(--primary-color);
   color: #FFFFFF;
 }

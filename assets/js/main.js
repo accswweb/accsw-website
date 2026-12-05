@@ -154,39 +154,54 @@
     const btnLangZh = document.getElementById('btnLangZh');
     if (!btnLangEn || !btnLangZh) return;
 
-    const setLanguage = (lang) => {
+    const setLanguage = (lang, syncUrl = false) => {
       const isZh = lang === 'zh';
-      document.documentElement.lang = isZh ? 'zh' : 'en';
-      btnLangZh.classList.toggle('active', isZh);
-      btnLangEn.classList.toggle('active', !isZh);
+      const resolved = isZh ? 'zh' : 'en';
+      document.documentElement.lang = resolved;
+      btnLangZh.setAttribute('aria-pressed', String(isZh));
+      btnLangEn.setAttribute('aria-pressed', String(!isZh));
       try {
-        localStorage.setItem('accsw_move_lang', isZh ? 'zh' : 'en');
+        localStorage.setItem('accsw_move_lang', resolved);
       } catch (e) {}
+      if (syncUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.set('lang', resolved);
+          window.history.replaceState(null, '', url.toString());
+        }
+      }
       window.dispatchEvent(new Event('accsw:langchange'));
     };
 
     const toggleLanguage = () => {
-      setLanguage(document.documentElement.lang === 'zh' ? 'en' : 'zh');
+      setLanguage(document.documentElement.lang === 'zh' ? 'en' : 'zh', true);
     };
 
-    btnLangEn.addEventListener('click', () => setLanguage('en'));
-    btnLangZh.addEventListener('click', () => setLanguage('zh'));
+    btnLangEn.addEventListener('click', () => setLanguage('en', true));
+    btnLangZh.addEventListener('click', () => setLanguage('zh', true));
     document.querySelectorAll('button.lang-switch').forEach((btn) => {
       btn.addEventListener('click', toggleLanguage);
     });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const paramLang = urlParams.get('lang');
+    const paramLang = new URLSearchParams(window.location.search).get('lang');
     const hash = (window.location.hash || '').toLowerCase();
+    let refPath = '';
+    try {
+      refPath = new URL(document.referrer).pathname;
+    } catch (e) {}
     let storedLang = null;
     try {
       storedLang = localStorage.getItem('accsw_move_lang');
     } catch (e) {}
 
-    if (paramLang === 'zh' || hash.includes('zh') || storedLang === 'zh') {
-      setLanguage('zh');
-    } else if (paramLang === 'en' || hash.includes('en') || storedLang === 'en') {
-      setLanguage('en');
+    if (paramLang === 'zh' || paramLang === 'en') {
+      setLanguage(paramLang);
+    } else if (hash.includes('zh') || hash.includes('en')) {
+      setLanguage(hash.includes('zh') ? 'zh' : 'en');
+    } else if (refPath.includes('/zh/') || refPath.includes('/en/')) {
+      setLanguage(refPath.includes('/zh/') ? 'zh' : 'en');
+    } else if (storedLang === 'zh' || storedLang === 'en') {
+      setLanguage(storedLang);
     } else {
       setLanguage(isZhBrowser() ? 'zh' : 'en');
     }

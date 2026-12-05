@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title }}</title>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{% if page.bilingual %}
+  <script>
+    (() => {
+      const p = new URLSearchParams(location.search).get('lang');
+      const h = (location.hash || '').toLowerCase();
+      let ref = '';
+      try { ref = new URL(document.referrer).pathname; } catch (e) {}
+      let s = null;
+      try { s = localStorage.getItem('accsw_move_lang'); } catch (e) {}
+      const zh = p === 'zh' ? true : p === 'en' ? false
+        : h.includes('zh') ? true : h.includes('en') ? false
+        : ref.includes('/zh/') ? true : ref.includes('/en/') ? false
+        : s ? s === 'zh'
+        : (navigator.language || '').toLowerCase().startsWith('zh');
+      document.documentElement.lang = zh ? 'zh' : 'en';
+    })();
+  </script>
+{% endif %}
 </head>
 <body>
 
