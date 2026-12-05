@@ -147,13 +147,6 @@
     window.addEventListener('resize', updateHeaderHeight, { passive: true });
     window.addEventListener('orientationchange', updateHeaderHeight, { passive: true });
     window.addEventListener('load', updateHeaderHeight);
-
-    window.toggleAnnouncementBanner = (show) => {
-      if (!document.querySelector('.announcement-banner')) return;
-      const willShow = typeof show === 'boolean' ? show : header.classList.contains('banner-off');
-      header.classList.toggle('banner-off', !willShow);
-      updateHeaderHeight();
-    };
   };
 
   const initMoveLanguageSwitcher = () => {
