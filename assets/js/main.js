@@ -309,7 +309,7 @@
           coords: valleyViewCoords,
           eyebrow: '<span class="lang-en">Austin Chinese Church</span><span class="lang-zh">奧斯汀華人教會</span>',
           title: '<span class="lang-en">New Southwest Campus</span><span class="lang-zh">西南區新聚會地點</span>',
-          sub: 'Valley View Elementary',
+          sub: 'Valley View',
           url: 'https://maps.app.goo.gl/urdmP4DkG8jfTWev7',
         });
 
