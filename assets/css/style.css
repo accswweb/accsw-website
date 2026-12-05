@@ -714,19 +714,19 @@ html[lang="zh"] .hero-section .hero-tagline {
   align-items: center;
   gap: 8px;
   text-decoration: none !important;
-  transform: translate(-17px, -50%);
+  transform: translate(-14px, calc(-50% - 19px));
   transition: transform 0.2s ease, filter 0.2s ease;
   cursor: pointer;
 }
 
 .campus-map-marker:hover {
-  transform: translate(-17px, -50%) scale(1.03);
+  transform: translate(-14px, calc(-50% - 19px)) scale(1.03);
   filter: brightness(1.06);
 }
 
-.campus-map-star {
-  width: 34px;
-  height: 34px;
+.campus-map-pin {
+  width: 28px;
+  height: 38px;
   flex-shrink: 0;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
 }

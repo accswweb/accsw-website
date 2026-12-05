@@ -204,9 +204,10 @@
     const moveMapEl = document.getElementById('move-campus-map');
     if (!aboutMapEl && !moveMapEl) return;
 
-    const starSvg =
-      '<svg class="campus-map-star" viewBox="0 0 36 36" aria-hidden="true">' +
-      '<polygon points="18,2 22.4,12.8 34,13.6 25,21.2 27.9,32.6 18,26.3 8.1,32.6 11,21.2 2,13.6 13.6,12.8" fill="#642992" stroke="#1E1E1E" stroke-width="1.4" stroke-linejoin="round"/>' +
+    const pinSvg =
+      '<svg class="campus-map-pin" viewBox="0 0 28 38" aria-hidden="true">' +
+      '<path d="M14 1C6.8 1 1 6.8 1 14c0 9.6 13 23 13 23s13-13.4 13-23C27 6.8 21.2 1 14 1z" fill="#642992" stroke="#3D1660" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<circle cx="14" cy="14" r="5" fill="#FFFFFF"/>' +
       '</svg>';
 
     const createStyledMap = (container) => {
@@ -241,7 +242,7 @@
       const subHtml = item.sub ? `<span class="campus-map-sub">${item.sub}</span>` : '';
       const html =
         `<a class="campus-map-marker" href="${item.url}" target="_blank" rel="noopener noreferrer">` +
-        starSvg +
+        pinSvg +
         '<span class="campus-map-label">' +
         eyebrowHtml +
         `<span class="campus-map-title">${item.title}</span>` +
@@ -316,7 +317,7 @@
         const centerMoveMap = () => {
           map.setView(valleyViewCoords, 13, { animate: false });
           const markerEl = moveMapEl.querySelector('.campus-map-marker');
-          const offset = markerEl ? Math.round(markerEl.offsetWidth / 2 - 17) : 105;
+          const offset = markerEl ? Math.round(markerEl.offsetWidth / 2 - 14) : 105;
           map.panBy([offset, 0], { animate: false });
         };
 

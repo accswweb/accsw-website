@@ -155,6 +155,6 @@
   <!-- North arrow -->
   <g transform="translate(92 696)">
     <polygon points="0,-64 21,-19 0,-30 -21,-19" fill="#222222" />
-    <text class="label-north" y="34">N</text>
+    <text class="label-north" y="34">北</text>
   </g>
 </svg>
