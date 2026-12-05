@@ -2,7 +2,6 @@
   <!--
     Palette
       #642992  primary (destination building, labels)
-      #8B786D  secondary (unused here)
       #222222  text on white
       #C8C9CF  roads and parking
       #9E9E9E  other buildings
@@ -10,16 +9,19 @@
   -->
   <defs>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;display=swap');
 
-      text { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      text { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; }
 
       /* Shapes */
       .road       { fill: none; stroke: #C8C9CF; stroke-width: 24; }
+      .road-round { stroke-linecap: round; stroke-linejoin: round; }
+      .median     { stroke: #FFFFFF; stroke-width: 8; }
       .lot        { fill: #C8C9CF; }
       .building   { fill: #9E9E9E; }
       .campus     { fill: #642992; }
       .badge      { fill: none; stroke: #FFFFFF; }
+      .shield     { fill: #FFFFFF; stroke: #222222; stroke-width: 2.6; }
       .chevron    { fill: none; stroke: #FFFFFF; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
 
       /* Text */
@@ -33,6 +35,10 @@
       .label-p-md        { font-size: 22px; }
       .label-p-sm        { font-size: 19px; }
     </style>
+
+    <!-- Direction chevrons, pointing along +x -->
+    <polyline id="chevron-sm" points="-5.5,-5 4,0 -5.5,5" />
+    <polyline id="chevron" points="-6.5,-5.8 4.5,0 -6.5,5.8" />
   </defs>
 
   <!-- Background -->
@@ -41,54 +47,50 @@
   <!-- ==================== ROADS ==================== -->
 
   <!-- S Capital of Texas Hwy (Loop 360): two lanes with a white median -->
-  <g class="road" stroke-linecap="butt">
+  <g class="road">
     <line x1="20" y1="-20" x2="550" y2="820" />
     <line x1="62" y1="-20" x2="592" y2="820" />
   </g>
-  <line x1="41" y1="-20" x2="571" y2="820" stroke="#FFFFFF" stroke-width="8" />
+  <line class="median" x1="41" y1="-20" x2="571" y2="820" />
 
   <!-- Lost Creek Blvd: crosses 360 and curves into the campus entrance -->
-  <path class="road" stroke-linecap="round" stroke-linejoin="round"
-        d="M -20 202 L 182 88 Q 214 70 236 102 L 328 248 Q 382 324 468 358 L 520 380" />
+  <path class="road road-round" d="M -20 202 L 182 88 Q 214 70 236 102 L 328 248 Q 382 324 468 358 L 520 380" />
 
   <!-- South frontage road (parallel to 360) -->
-  <path class="road" stroke-linecap="butt" d="M 484 366 L 770.5 820" />
+  <path class="road" d="M 484 366 L 770.5 820" />
 
   <!-- Campus one-way loop -->
-  <path class="road" stroke-linecap="round" stroke-linejoin="round"
-        d="M 505 376 L 892 452 C 948 464, 948 548, 882 562 C 858 567, 838 564, 816 552 L 560 400 L 505 376 Z" />
+  <path class="road road-round" d="M 505 376 L 892 452 C 948 464, 948 548, 882 562 C 858 567, 838 564, 816 552 L 560 400 L 505 376 Z" />
 
   <!-- Krasan Cv: frontage road up to the bottom of the loop -->
-  <path class="road" stroke-linecap="butt" d="M 706 718 C 768 688, 830 636, 850 565" />
+  <path class="road" d="M 706 718 C 768 688, 830 636, 850 565" />
 
   <!-- Connector from Krasan Cv to the overflow lot -->
-  <path class="road" stroke-linecap="butt" d="M 826 620.8 L 990 652.7" />
+  <path class="road" d="M 826 620.8 L 990 652.7" />
 
   <!-- ==================== PARKING LOTS ==================== -->
 
   <!-- Front parking bay -->
-  <rect class="lot" x="-82" y="-12" width="164" height="32" rx="4"
-        transform="translate(768 438) rotate(11.1)" />
+  <rect class="lot" x="-82" y="-12" width="164" height="32" rx="4" transform="translate(768 438) rotate(11.1)" />
 
   <!-- Main south lot -->
-  <rect class="lot" x="-110" y="-22" width="220" height="72" rx="6"
-        transform="translate(703 513) rotate(30.5)" />
+  <rect class="lot" x="-110" y="-22" width="220" height="72" rx="6" transform="translate(703 513) rotate(30.5)" />
 
   <!-- Overflow lot (lower right) -->
-  <rect class="lot" x="-88" y="-26" width="176" height="52"
-        transform="translate(1028 660) rotate(11)" />
+  <rect class="lot" x="-88" y="-26" width="176" height="52" transform="translate(1028 660) rotate(11)" />
 
   <!-- ==================== DIRECTION CHEVRONS ==================== -->
+
   <g class="chevron">
     <!-- Frontage road, heading NW -->
-    <polyline points="-5.5,-5 4,0 -5.5,5" transform="translate(514 414) rotate(-122.25)" />
+    <use href="#chevron-sm" transform="translate(514 414) rotate(-122.25)" />
     <!-- Lower campus drive, heading SE -->
-    <polyline points="-6.5,-5.8 4.5,0 -6.5,5.8" transform="translate(612 431) rotate(30.5)" />
+    <use href="#chevron" transform="translate(612 431) rotate(30.5)" />
     <!-- Bottom of loop, heading E -->
-    <polyline points="-6.5,-5.8 4.5,0 -6.5,5.8" transform="translate(878 562) rotate(-6)" />
+    <use href="#chevron" transform="translate(878 562) rotate(-6)" />
     <!-- Upper campus drive, heading W -->
-    <polyline points="-6.5,-5.8 4.5,0 -6.5,5.8" transform="translate(662 407) rotate(191.1)" />
-    <polyline points="-6.5,-5.8 4.5,0 -6.5,5.8" transform="translate(876 448.5) rotate(191.1)" />
+    <use href="#chevron" transform="translate(662 407) rotate(191.1)" />
+    <use href="#chevron" transform="translate(876 448.5) rotate(191.1)" />
   </g>
 
   <!-- ==================== PARKING BADGES ==================== -->
@@ -96,19 +98,19 @@
   <!-- Main south lot -->
   <g transform="translate(698 522)">
     <circle class="badge" r="22" stroke-width="2.8" />
-    <text class="label-p" y="8.5" text-anchor="middle">P</text>
+    <text class="label-p" y="8.5">P</text>
   </g>
 
   <!-- Front parking bay -->
   <g transform="translate(768 438)">
     <circle class="badge" r="16.5" stroke-width="2.5" />
-    <text class="label-p label-p-sm" y="6.8" text-anchor="middle">P</text>
+    <text class="label-p label-p-sm" y="6.8">P</text>
   </g>
 
   <!-- Overflow lot -->
   <g transform="translate(1028 660)">
     <circle class="badge" r="20" stroke-width="2.6" />
-    <text class="label-p label-p-md" y="7.8" text-anchor="middle">P</text>
+    <text class="label-p label-p-md" y="7.8">P</text>
   </g>
 
   <!-- ==================== BUILDINGS ==================== -->
@@ -121,8 +123,7 @@
   </g>
 
   <!-- Unmarked building east of the loop -->
-  <rect class="building" x="-54" y="-33" width="108" height="66" rx="3"
-        transform="translate(1024 488) rotate(11)" />
+  <rect class="building" x="-54" y="-33" width="108" height="66" rx="3" transform="translate(1024 488) rotate(11)" />
 
   <!-- Austin Chinese Church, Southwest Campus (with south entrance overhang) -->
   <g class="campus" transform="translate(874 368) rotate(11)">
@@ -133,28 +134,27 @@
   <!-- ==================== LABELS ==================== -->
 
   <!-- Destination -->
-  <text class="label-primary" x="878" y="246" text-anchor="middle">AUSTIN CHINESE CHURCH</text>
-  <text class="label-primary-sub" x="878" y="276" text-anchor="middle">SOUTHWEST CAMPUS</text>
+  <text class="label-primary" x="878" y="246">AUSTIN CHINESE CHURCH</text>
+  <text class="label-primary-sub" x="878" y="276">SOUTHWEST CAMPUS</text>
 
   <!-- Lost Creek Blvd -->
   <g transform="translate(64 198) rotate(-29.4)">
-    <text class="label-street-sm" text-anchor="middle">LOST CREEK</text>
-    <text class="label-street-sm" y="22" text-anchor="middle">BLVD</text>
+    <text class="label-street-sm">LOST CREEK</text>
+    <text class="label-street-sm" y="22">BLVD</text>
   </g>
 
   <!-- Highway 360 shield -->
   <g transform="translate(267 338)">
-    <rect x="-40" y="-22" width="80" height="44" rx="22" fill="#FFFFFF" stroke="#222222" stroke-width="2.6" />
-    <text class="label-shield" y="8.5" text-anchor="middle">360</text>
+    <rect class="shield" x="-40" y="-22" width="80" height="44" rx="22" />
+    <text class="label-shield" y="8.5">360</text>
   </g>
 
   <!-- S Capital of Texas Hwy -->
-  <text class="label-street" x="324" y="544" text-anchor="middle"
-        transform="rotate(57.75 324 544)">S CAPITAL OF TEXAS HWY</text>
+  <text class="label-street" x="324" y="544" transform="rotate(57.75 324 544)">S CAPITAL OF TEXAS HWY</text>
 
   <!-- North arrow -->
   <g transform="translate(92 696)">
     <polygon points="0,-64 21,-19 0,-30 -21,-19" fill="#222222" />
-    <text class="label-north" y="34" text-anchor="middle">N</text>
+    <text class="label-north" y="34">N</text>
   </g>
 </svg>
