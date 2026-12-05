@@ -271,7 +271,7 @@
             eyebrow: isZh ? '奧斯汀華人教會' : 'Austin Chinese Church',
             title: isZh ? '主堂區' : 'Main Campus',
             sub: '',
-            url: 'https://goo.gl/maps/uURzsBEcegnbRWWK6',
+            url: 'https://maps.app.goo.gl/EvMRBP82PaFMsAHw5',
           },
           {
             coords: [30.289556, -97.801686],
