@@ -92,29 +92,11 @@
     </div>
 
     <div class="container footer-bottom">
-{% if page.bilingual %}
-      <div>
-        <span class="lang-en">Copyright &copy; 2026 Austin Chinese Church.</span>
-        <span class="lang-zh">版權所有 &copy; 2026 奧斯汀華人教會。</span>
-      </div>
-      <div>
-        <a href="{{ '/en/legal/' | relative_url }}" class="lang-en">Notices</a>
-        <a href="{{ '/en/legal/' | relative_url }}" class="lang-zh">聲明與條款</a>
-      </div>
-{% elsif page.lang == 'zh' %}
-      <div>
-        Copyright &copy; 2026 奧斯汀華人教會.
-      </div>
-      <div>
-        <a href="{{ '/en/legal/' | relative_url }}">Notices</a>
-      </div>
-{% else %}
       <div>
         Copyright &copy; 2026 Austin Chinese Church.
       </div>
       <div>
         <a href="{{ '/en/legal/' | relative_url }}">Notices</a>
       </div>
-{% endif %}
     </div>
   </footer>
