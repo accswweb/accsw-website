@@ -357,6 +357,75 @@
     document.head.appendChild(script);
   };
 
+  const initEventPopup = () => {
+    const now = new Date();
+    const start = new Date('2026-12-14T00:00:00-06:00');
+    const end = new Date('2026-12-21T00:00:00-06:00');
+    if (now < start || now >= end) return;
+
+    const storageKey = 'accsw_christmas_2026_dismissed';
+    try {
+      if (sessionStorage.getItem(storageKey)) return;
+    } catch (e) {}
+
+    const isZh = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
+    const copy = isZh
+      ? {
+          closeLabel: '關閉',
+          title: '教會慶祝聖誕聯合崇拜',
+          meta: '2026 年 12 月 20 日 &middot; 上午 10:00&ndash;11:15',
+          p1: '全教會的聖誕節慶祝活動將在下主日 12/20 上午十時在主堂區明道樓舉行，並同步在網上直播。今年的主題是「紛亂中的平安」。我們鼓勵大家踴躍參加，一同慶賀救主的降生。',
+          p2: '當天西南區沒有任何聚會，主堂區也沒有孩童、青少年節目和成人主日學。崇拜後將為大家薄備茶點，並在載德生樓體育館為孩子們舉行小型園遊會。',
+          ctaLabel: '前往主堂網站',
+          ctaUrl: 'https://mandarin.austinchinesechurch.org',
+        }
+      : {
+          closeLabel: 'Close',
+          title: 'Christmas Celebration Sunday',
+          meta: 'December 20, 2026 &middot; 10:00&ndash;11:15 AM',
+          p1: 'Next Sunday, December 20, 2026, 10:00 AM, we encourage everyone to join our annual churchwide Christmas Celebration service on the Main Campus. The theme will be &ldquo;Peace in the Midst of Chaos.&rdquo; The service will be in person at the Ming Dao building AND also streamed live. Please join us and celebrate the birth of our Savior.',
+          p2: 'There will not be any meeting at ACC-SW, and no children&rsquo;s program, youth program or Adult Sunday School on the main campus, either. Afterwards, there will be light refreshments for everyone, and a mini-Fair for the children in the Taylor gym.',
+          ctaLabel: 'Main Campus Website',
+          ctaUrl: 'https://english.austinchinesechurch.org',
+        };
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'event-modal-backdrop';
+    backdrop.innerHTML =
+      '<div class="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">' +
+        `<button type="button" class="event-modal-close" aria-label="${copy.closeLabel}">&times;</button>` +
+        `<h2 id="event-modal-title">${copy.title}</h2>` +
+        `<div class="event-modal-meta">${copy.meta}</div>` +
+        `<p>${copy.p1}</p>` +
+        `<p>${copy.p2}</p>` +
+        '<div class="event-modal-actions">' +
+          `<a href="${copy.ctaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${copy.ctaLabel}</a>` +
+        '</div>' +
+      '</div>';
+
+    const closeModal = () => {
+      backdrop.remove();
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeyDown);
+      try {
+        sessionStorage.setItem(storageKey, '1');
+      } catch (e) {}
+    };
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') closeModal();
+    };
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    backdrop.querySelector('.event-modal-close').addEventListener('click', closeModal);
+    document.addEventListener('keydown', onKeyDown);
+
+    document.body.appendChild(backdrop);
+    document.body.style.overflow = 'hidden';
+  };
+
   // 2. Standard Page Initialization
   document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('.site-header');
@@ -366,5 +435,6 @@
     initHeader(header);
     initMoveLanguageSwitcher();
     initCampusMaps();
+    initEventPopup();
   });
 })();
