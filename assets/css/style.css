@@ -1495,6 +1495,26 @@ html[lang="zh"] .hero-section .hero-tagline {
   opacity: 0.85;
 }
 
+.announcement-banner-event {
+  display: block;
+  background: #F5EFFA;
+  color: var(--text-primary);
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: none;
+  cursor: pointer;
+  font-family: var(--font-family);
+  transition: background-color 0.2s ease;
+}
+
+.announcement-banner-event:hover {
+  background: #EDE3F6;
+}
+
+.announcement-banner-event .announcement-link {
+  color: var(--primary-color);
+}
+
 /* Announcement Banner Single Toggle & Spacing Controls */
 /* Fallback header height before JS initializes */
 .site-header.has-announcement {
