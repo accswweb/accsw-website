@@ -379,13 +379,13 @@
             ctaUrl: 'https://mandarin.austinchinesechurch.org',
           }
         : {
-            bannerText: 'Christmas Celebration Sunday (Dec 20, 10:00 AM at Main Campus, no ACC-SW service)',
+            bannerText: 'Christmas Celebration Sunday (Dec 20, 10:00 AM at Main Campus, no ACC SW service)',
             bannerLink: 'Details &rarr;',
             closeLabel: 'Close',
             title: 'Christmas Celebration Sunday',
             meta: 'December 20, 2026 &middot; 10:00&ndash;11:15 AM',
             p1: 'Next Sunday, December 20, 2026, 10:00 AM, we encourage everyone to join our annual churchwide Christmas Celebration service on the Main Campus. The theme will be &ldquo;Peace in the Midst of Chaos.&rdquo; The service will be in person at the Ming Dao building AND also streamed live. Please join us and celebrate the birth of our Savior.',
-            p2: 'There will not be any meeting at ACC-SW, and no children&rsquo;s program, youth program or Adult Sunday School on the main campus, either. Afterwards, there will be light refreshments for everyone, and a mini-Fair for the children in the Taylor gym.',
+            p2: 'There will not be any meeting at ACC SW, and no children&rsquo;s program, youth program or Adult Sunday School on the main campus, either. Afterwards, there will be light refreshments for everyone, and a mini-Fair for the children in the Taylor gym.',
             ctaLabel: 'Main Campus Website',
             ctaUrl: 'https://english.austinchinesechurch.org',
           };
