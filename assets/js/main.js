@@ -18,6 +18,7 @@
 
     const closeDrawer = () => {
       mobileToggle.classList.remove('active');
+      mobileToggle.setAttribute('aria-expanded', 'false');
       mobileDrawer.classList.remove('active');
       if (header) header.classList.remove('drawer-open');
       document.body.style.overflow = '';
@@ -26,6 +27,7 @@
     mobileToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const isActive = mobileToggle.classList.toggle('active');
+      mobileToggle.setAttribute('aria-expanded', String(isActive));
       mobileDrawer.classList.toggle('active', isActive);
       if (header) header.classList.toggle('drawer-open', isActive);
       document.body.style.overflow = isActive ? 'hidden' : '';
@@ -33,6 +35,13 @@
 
     mobileDrawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('active')) {
+        closeDrawer();
+        mobileToggle.focus();
+      }
     });
 
     document.addEventListener('click', (e) => {
@@ -171,48 +180,52 @@
           };
     };
 
-    let activeBackdrop = null;
+    let activeDialog = null;
 
     const openModal = () => {
-      if (activeBackdrop) return;
+      if (activeDialog) return;
       const copy = getCopy();
-      const backdrop = document.createElement('div');
-      backdrop.className = 'event-modal-backdrop';
-      backdrop.innerHTML =
-        '<div class="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">' +
-          `<button type="button" class="event-modal-close" aria-label="${copy.closeLabel}">&times;</button>` +
-          `<h2 id="event-modal-title">${copy.title}</h2>` +
-          `<div class="event-modal-meta">${copy.meta}</div>` +
-          `<p>${copy.p1}</p>` +
-          `<p>${copy.p2}</p>` +
-          '<div class="event-modal-actions">' +
-            `<a href="${copy.ctaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${copy.ctaLabel}</a>` +
-          '</div>' +
+      const dialog = document.createElement('dialog');
+      dialog.className = 'event-modal';
+      dialog.setAttribute('closedby', 'any');
+      dialog.setAttribute('aria-labelledby', 'event-modal-title');
+      dialog.innerHTML =
+        '<form method="dialog">' +
+          `<button type="submit" class="event-modal-close" aria-label="${copy.closeLabel}">&times;</button>` +
+        '</form>' +
+        `<h1 id="event-modal-title">${copy.title}</h1>` +
+        `<div class="event-modal-meta">${copy.meta}</div>` +
+        `<p>${copy.p1}</p>` +
+        `<p>${copy.p2}</p>` +
+        '<div class="event-modal-actions">' +
+          `<a href="${copy.ctaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${copy.ctaLabel}</a>` +
         '</div>';
 
-      const closeModal = () => {
-        backdrop.remove();
-        activeBackdrop = null;
-        document.body.style.overflow = '';
-        document.removeEventListener('keydown', onKeyDown);
+      dialog.addEventListener('close', () => {
+        dialog.remove();
+        activeDialog = null;
         try {
           sessionStorage.setItem(storageKey, '1');
         } catch (e) {}
-      };
-
-      const onKeyDown = (e) => {
-        if (e.key === 'Escape') closeModal();
-      };
-
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) closeModal();
       });
-      backdrop.querySelector('.event-modal-close').addEventListener('click', closeModal);
-      document.addEventListener('keydown', onKeyDown);
 
-      activeBackdrop = backdrop;
-      document.body.appendChild(backdrop);
-      document.body.style.overflow = 'hidden';
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e)) dialog.close();
+        });
+      }
+
+      activeDialog = dialog;
+      document.body.appendChild(dialog);
+      dialog.showModal();
     };
 
     if (header) {

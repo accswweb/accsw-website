@@ -21,24 +21,24 @@
     <div class="container header-container">
 {% if page.lang == 'zh' %}
       <a href="{{ '/zh/' | relative_url }}" class="logo-link">
-        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="奧斯汀華人教會 – 西南">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="奧斯汀華人教會 – 西南" width="886" height="295">
       </a>
 {% else %}
       <a href="{{ '/en/' | relative_url }}" class="logo-link">
-        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Austin Chinese Church Southwest">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Austin Chinese Church Southwest" width="886" height="295">
       </a>
 {% endif %}
 
 {% if page.bilingual %}
       <!-- English Main Nav -->
-      <nav class="main-nav lang-en">
+      <nav class="main-nav lang-en" aria-label="Primary">
         <ul class="nav-menu">
 {% include nav-links.html lang='en' %}
         </ul>
       </nav>
 
       <!-- Chinese Main Nav -->
-      <nav class="main-nav lang-zh">
+      <nav class="main-nav lang-zh" aria-label="主導覽">
         <ul class="nav-menu">
 {% include nav-links.html lang='zh' %}
         </ul>
@@ -55,7 +55,7 @@
         </a>
       </div>
 {% else %}
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="{% if page.lang == 'zh' %}主導覽{% else %}Primary{% endif %}">
         <ul class="nav-menu">
 {% include nav-links.html lang=page.lang %}
         </ul>
@@ -67,7 +67,7 @@
       </div>
 {% endif %}
 
-      <button type="button" class="mobile-toggle" aria-label="Toggle Navigation Menu">
+      <button type="button" class="mobile-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
