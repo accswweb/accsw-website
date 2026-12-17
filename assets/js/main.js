@@ -187,6 +187,7 @@
       const copy = getCopy();
       const dialog = document.createElement('dialog');
       dialog.className = 'event-modal';
+      dialog.tabIndex = -1;
       dialog.setAttribute('closedby', 'any');
       dialog.setAttribute('aria-labelledby', 'event-modal-title');
       dialog.innerHTML =
@@ -226,6 +227,7 @@
       activeDialog = dialog;
       document.body.appendChild(dialog);
       dialog.showModal();
+      dialog.focus();
     };
 
     if (header) {

@@ -1657,6 +1657,10 @@ dialog.event-modal:modal {
   overscroll-behavior: contain;
 }
 
+dialog.event-modal:focus {
+  outline: none;
+}
+
 dialog.event-modal::backdrop {
   background-color: rgba(0, 0, 0, 0.45);
   overflow: hidden;
