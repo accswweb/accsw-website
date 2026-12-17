@@ -1,6 +1,7 @@
 title: ACC Southwest
 url: "https://www.accsw.org"
 baseurl: ""
+permalink: pretty
 
 exclude:
   - README.md
