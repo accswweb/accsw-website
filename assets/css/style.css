@@ -387,52 +387,42 @@ li {
   position: relative;
   overflow: hidden;
   background-color: #FFFFFF;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 840'%3E%3Cpath fill='%23EBDAFD' fill-opacity='0.24' d='M384 0C357 58 320 92 288 138C255 184 241 252 246 334C250 416 281 498 321 566C361 634 408 696 460 742C512 788 569 802 620 744L620 0Z'/%3E%3Cpath fill='%23DDC2FA' fill-opacity='0.18' d='M465 0C444 46 413 78 389 128C366 178 361 248 373 318C386 388 417 454 451 512C486 570 526 618 568 626C590 630 608 608 620 568L620 0Z'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 680'%3E%3Cpath fill='%23EBDAFD' fill-opacity='0.24' d='M0 0C30 38 66 64 104 96C153 136 206 186 231 272C255 358 253 468 221 544C188 620 134 658 77 662C42 664 16 646 0 608Z'/%3E%3Cpath fill='%23DDC2FA' fill-opacity='0.18' d='M0 115C24 148 53 172 84 204C123 244 161 296 172 368C184 440 169 518 135 558C102 598 57 600 24 572C12 562 5 548 0 532Z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat, no-repeat;
-  background-position: right top, left 91%;
-  background-size: auto 62%, auto 50%;
 }
 
-.home-top-flow.has-swirl-bg {
-  background-image: none;
+.home-top-flow::before,
+.home-top-flow::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.67;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.home-top-flow::before {
+  top: 0;
+  right: 0;
+  width: 78%;
+  height: 46%;
+  background-image: url("../images/swirl-home-right.svg");
+  background-position: right top;
+  background-size: 100% 100%;
+}
+
+.home-top-flow::after {
+  bottom: 5%;
+  left: 0;
+  width: 38%;
+  height: 50%;
+  background-image: url("../images/swirl-home-left.svg");
+  background-position: left bottom;
 }
 
 .home-top-flow > .section {
   position: relative;
   z-index: 2;
   background-color: transparent;
-}
-
-.home-swirl-right {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 46%;
-  height: 62%;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
-
-.home-swirl-left {
-  position: absolute;
-  bottom: 5%;
-  left: 0;
-  width: 38%;
-  height: 50%;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
-
-.hero-swirl-outer {
-  fill: rgba(235, 218, 253, 0.24);
-}
-
-.hero-swirl-inner {
-  fill: rgba(221, 194, 250, 0.18);
 }
 
 .hero-section {
@@ -561,37 +551,21 @@ html[lang="zh"] .hero-section .hero-tagline {
   position: relative;
   overflow: visible;
   background-color: var(--bg-white);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 360'%3E%3Cpath fill='%23EBDAFD' fill-opacity='0.34' d='M286 0C264 58 226 96 185 128C143 160 108 214 69 262C42 296 18 322 0 336L0 0Z'/%3E%3Cpath fill='%23DDC2FA' fill-opacity='0.26' d='M198 0C181 46 150 78 116 108C82 138 47 184 0 218L0 0Z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: left top;
-  background-size: auto 520px;
   text-align: center;
   color: var(--text-primary);
   padding: 4.5rem 0 2.25rem;
 }
 
-.page-hero.has-swirl-bg {
-  background-image: none;
-}
-
-.page-swirl-left {
+.page-hero::before {
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   width: 34%;
   height: 520px;
+  background: url("../images/swirl-page-left.svg") no-repeat left top / contain;
   pointer-events: none;
-  user-select: none;
   z-index: 0;
-}
-
-.page-swirl-outer {
-  fill: rgba(235, 218, 253, 0.34);
-}
-
-.page-swirl-inner {
-  fill: rgba(221, 194, 250, 0.26);
 }
 
 .page-hero .container {
@@ -1765,22 +1739,19 @@ html[lang="zh"] #btnLangZh {
     padding-bottom: 4.5rem;
   }
 
-  .home-swirl-right {
-    width: 78%;
-    height: 58%;
+  .home-top-flow::before,
+  .home-top-flow::after {
+    opacity: 1;
   }
 
-  .home-swirl-left {
+  .home-top-flow::before {
+    width: 96%;
+    height: 42%;
+  }
+
+  .home-top-flow::after {
     width: 72%;
     height: 48%;
-  }
-
-  .hero-swirl-outer {
-    fill: rgba(235, 218, 253, 0.36);
-  }
-
-  .hero-swirl-inner {
-    fill: rgba(221, 194, 250, 0.28);
   }
 
   .footer-top {
@@ -1901,12 +1872,12 @@ html[lang="zh"] #btnLangZh {
   h2 { font-size: 1.65rem; }
   .hero-title { font-size: 2.25rem; }
 
-  .home-swirl-right {
-    width: 88%;
-    height: 55%;
+  .home-top-flow::before {
+    width: 100%;
+    height: 38%;
   }
 
-  .home-swirl-left {
+  .home-top-flow::after {
     width: 82%;
     height: 46%;
   }
