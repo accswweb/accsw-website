@@ -1,23 +1,72 @@
   <!-- Site Header -->
-{% assign show_banner = true %}
-{% if page.url == '/move/' or page.hide_announcement %}
-  {% assign show_banner = false %}
-{% endif %}
-  <header class="site-header{% if page.transparent_header %} transparent-header{% endif %}{% if show_banner %} has-announcement{% endif %}">
-{% if show_banner %}
-    <!-- Top Announcement Bar -->
-    <div class="announcement-banner">
+{% assign has_static_banner = false %}
+{% for banner in site.data.banners %}
+  {% unless banner.hide_on contains page.url %}
+    {% unless banner.start or banner.end %}
+      {% assign has_static_banner = true %}
+    {% endunless %}
+  {% endunless %}
+{% endfor %}
+  <header class="site-header{% if page.transparent_header %} transparent-header{% endif %}{% if has_static_banner %} has-announcement{% endif %}">
+{% for banner in site.data.banners %}
+  {% unless banner.hide_on contains page.url %}
+    {% assign is_timebound = false %}
+    {% if banner.start or banner.end %}
+      {% assign is_timebound = true %}
+    {% endif %}
+    {% assign banner_classes = 'announcement-banner' %}
+    {% if banner.type == 'popup' %}
+      {% assign banner_classes = banner_classes | append: ' announcement-banner-popup' %}
+    {% endif %}
+    {% if banner.style == 'secondary' %}
+      {% assign banner_classes = banner_classes | append: ' announcement-banner-secondary' %}
+    {% endif %}
+    {% if banner.type == 'popup' %}
+    <button type="button" class="{{ banner_classes }}" data-banner-id="{{ banner.id | escape }}" data-banner-type="popup"{% if banner.start %} data-banner-start="{{ banner.start | escape }}"{% endif %}{% if banner.end %} data-banner-end="{{ banner.end | escape }}"{% endif %}{% if banner.auto_open == false %} data-banner-auto-open="false"{% else %} data-banner-auto-open="true"{% endif %}{% if is_timebound %} hidden{% endif %}>
       <div class="container announcement-banner-inner">
-{% if page.lang == 'zh' %}
-        <span class="announcement-text">奧斯汀華人教會 – 西南將於 2027 年 1 月 24 日起搬遷至 Valley View！</span>
-        <a href="{{ '/move/' | relative_url }}?lang=zh" class="announcement-link">查看詳情與交通指引 &rarr;</a>
-{% else %}
-        <span class="announcement-text">Austin Chinese Church Southwest is moving Sunday services to Valley View starting January 24, 2027!</span>
-        <a href="{{ '/move/' | relative_url }}?lang=en" class="announcement-link">Details &amp; Directions &rarr;</a>
-{% endif %}
+      {% if page.bilingual %}
+        <span class="announcement-text lang-en">{{ banner.en.text }}</span>
+        {% if banner.en.link_label %}<span class="announcement-link lang-en">{{ banner.en.link_label }}</span>{% endif %}
+        <span class="announcement-text lang-zh">{{ banner.zh.text }}</span>
+        {% if banner.zh.link_label %}<span class="announcement-link lang-zh">{{ banner.zh.link_label }}</span>{% endif %}
+      {% elsif page.lang == 'zh' %}
+        <span class="announcement-text">{{ banner.zh.text }}</span>
+        {% if banner.zh.link_label %}<span class="announcement-link">{{ banner.zh.link_label }}</span>{% endif %}
+      {% else %}
+        <span class="announcement-text">{{ banner.en.text }}</span>
+        {% if banner.en.link_label %}<span class="announcement-link">{{ banner.en.link_label }}</span>{% endif %}
+      {% endif %}
+      </div>
+    </button>
+    <script type="application/json" class="banner-popup-data" data-banner-for="{{ banner.id | escape }}">{{ banner | jsonify }}</script>
+    {% else %}
+    <div class="{{ banner_classes }}" data-banner-id="{{ banner.id | escape }}" data-banner-type="link"{% if banner.start %} data-banner-start="{{ banner.start | escape }}"{% endif %}{% if banner.end %} data-banner-end="{{ banner.end | escape }}"{% endif %}{% if is_timebound %} hidden{% endif %}>
+      <div class="container announcement-banner-inner">
+      {% if page.bilingual %}
+        {% assign en_url = banner.en.url %}
+        {% assign en_first = en_url | slice: 0 %}
+        {% assign zh_url = banner.zh.url %}
+        {% assign zh_first = zh_url | slice: 0 %}
+        <span class="announcement-text lang-en">{{ banner.en.text }}</span>
+        {% if banner.en.link_label and en_url %}<a href="{% if en_first == '/' %}{{ en_url | relative_url }}{% else %}{{ en_url }}{% endif %}" class="announcement-link lang-en"{% if en_first != '/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ banner.en.link_label }}</a>{% endif %}
+        <span class="announcement-text lang-zh">{{ banner.zh.text }}</span>
+        {% if banner.zh.link_label and zh_url %}<a href="{% if zh_first == '/' %}{{ zh_url | relative_url }}{% else %}{{ zh_url }}{% endif %}" class="announcement-link lang-zh"{% if zh_first != '/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ banner.zh.link_label }}</a>{% endif %}
+      {% elsif page.lang == 'zh' %}
+        {% assign zh_url = banner.zh.url %}
+        {% assign zh_first = zh_url | slice: 0 %}
+        <span class="announcement-text">{{ banner.zh.text }}</span>
+        {% if banner.zh.link_label and zh_url %}<a href="{% if zh_first == '/' %}{{ zh_url | relative_url }}{% else %}{{ zh_url }}{% endif %}" class="announcement-link"{% if zh_first != '/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ banner.zh.link_label }}</a>{% endif %}
+      {% else %}
+        {% assign en_url = banner.en.url %}
+        {% assign en_first = en_url | slice: 0 %}
+        <span class="announcement-text">{{ banner.en.text }}</span>
+        {% if banner.en.link_label and en_url %}<a href="{% if en_first == '/' %}{{ en_url | relative_url }}{% else %}{{ en_url }}{% endif %}" class="announcement-link"{% if en_first != '/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ banner.en.link_label }}</a>{% endif %}
+      {% endif %}
       </div>
     </div>
-{% endif %}
+    {% endif %}
+  {% endunless %}
+{% endfor %}
     <div class="container header-container">
 {% if page.lang == 'zh' %}
       <a href="{{ '/zh/' | relative_url }}" class="logo-link">

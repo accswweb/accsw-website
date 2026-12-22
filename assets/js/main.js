@@ -146,61 +146,82 @@
     }
   };
 
-  const initEventPopup = (header) => {
+  const parseBannerDate = (value) => {
+    if (!value) return null;
+    const normalized = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00-06:00` : value;
+    const date = new Date(normalized);
+    return Number.isNaN(date.getTime()) ? null : date;
+  };
+
+  const initBanners = (header) => {
+    if (!header) return;
+    const banners = Array.from(header.querySelectorAll('[data-banner-id]'));
+    if (!banners.length) return;
+
     const now = new Date();
-    const start = new Date('2026-12-14T00:00:00-06:00');
-    const end = new Date('2026-12-21T00:00:00-06:00');
-    if (now < start || now >= end) return;
-
-    const storageKey = 'accsw_christmas_2026_dismissed';
-    const getCopy = () => {
-      const isZh = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
-      return isZh
-        ? {
-            bannerText: '12/20 主日教會慶祝聖誕聯合崇拜（上午 10:00 主堂區，西南區暫停聚會）',
-            bannerLink: '查看詳情 &rarr;',
-            closeLabel: '關閉',
-            title: '教會慶祝聖誕聯合崇拜',
-            meta: '2026 年 12 月 20 日 &middot; 上午 10:00&ndash;11:15',
-            p1: '全教會的聖誕節慶祝活動將在下主日 12/20 上午十時在主堂區明道樓舉行，並同步在網上直播。今年的主題是「紛亂中的平安」。我們鼓勵大家踴躍參加，一同慶賀救主的降生。',
-            p2: '當天西南區沒有任何聚會，主堂區也沒有孩童、青少年節目和成人主日學。崇拜後將為大家薄備茶點，並在載德生樓體育館為孩子們舉行小型園遊會。',
-            ctaLabel: '前往主堂網站',
-            ctaUrl: 'https://mandarin.austinchinesechurch.org',
-          }
-        : {
-            bannerText: 'Christmas Celebration Sunday (Dec 20, 10:00 AM at Main Campus, no ACC SW service)',
-            bannerLink: 'Details &rarr;',
-            closeLabel: 'Close',
-            title: 'Christmas Celebration Sunday',
-            meta: 'December 20, 2026 &middot; 10:00&ndash;11:15 AM',
-            p1: 'Next Sunday, December 20, 2026, 10:00 AM, we encourage everyone to join our annual churchwide Christmas Celebration service on the Main Campus. The theme will be &ldquo;Peace in the Midst of Chaos.&rdquo; The service will be in person at the Ming Dao building AND also streamed live. Please join us and celebrate the birth of our Savior.',
-            p2: 'There will not be any meeting at ACC SW, and no children&rsquo;s program, youth program or Adult Sunday School on the main campus, either. Afterwards, there will be light refreshments for everyone, and a mini-Fair for the children in the Taylor gym.',
-            ctaLabel: 'Main Campus Website',
-            ctaUrl: 'https://english.austinchinesechurch.org',
-          };
-    };
-
     let activeDialog = null;
+    let firstAutoOpen = null;
 
-    const openModal = () => {
+    const openModal = (data) => {
       if (activeDialog) return;
-      const copy = getCopy();
+      const isZh = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
+      const locale = (isZh ? data.zh : data.en) || data.en || data.zh;
+      const popup = locale && locale.popup;
+      if (!popup) return;
+
+      const storageKey = `accsw_banner_dismissed_${data.id}`;
       const dialog = document.createElement('dialog');
       dialog.className = 'event-modal';
       dialog.tabIndex = -1;
       dialog.setAttribute('closedby', 'any');
       dialog.setAttribute('aria-labelledby', 'event-modal-title');
-      dialog.innerHTML =
-        '<form method="dialog">' +
-          `<button type="submit" class="event-modal-close" aria-label="${copy.closeLabel}">&times;</button>` +
-        '</form>' +
-        `<h1 id="event-modal-title">${copy.title}</h1>` +
-        `<div class="event-modal-meta">${copy.meta}</div>` +
-        `<p>${copy.p1}</p>` +
-        `<p>${copy.p2}</p>` +
-        '<div class="event-modal-actions">' +
-          `<a href="${copy.ctaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${copy.ctaLabel}</a>` +
-        '</div>';
+
+      const closeForm = document.createElement('form');
+      closeForm.method = 'dialog';
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'submit';
+      closeBtn.className = 'event-modal-close';
+      closeBtn.setAttribute('aria-label', popup.close_label || (isZh ? '關閉' : 'Close'));
+      closeBtn.textContent = '\u00D7';
+      closeForm.appendChild(closeBtn);
+      dialog.appendChild(closeForm);
+
+      if (popup.title) {
+        const heading = document.createElement('h1');
+        heading.id = 'event-modal-title';
+        heading.textContent = popup.title;
+        dialog.appendChild(heading);
+      }
+
+      if (popup.meta) {
+        const meta = document.createElement('div');
+        meta.className = 'event-modal-meta';
+        meta.textContent = popup.meta;
+        dialog.appendChild(meta);
+      }
+
+      if (Array.isArray(popup.paragraphs)) {
+        popup.paragraphs.forEach((text) => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          dialog.appendChild(p);
+        });
+      }
+
+      if (popup.cta_label && popup.cta_url) {
+        const actions = document.createElement('div');
+        actions.className = 'event-modal-actions';
+        const link = document.createElement('a');
+        link.href = popup.cta_url;
+        link.className = 'btn btn-primary';
+        if (/^https?:\/\//i.test(popup.cta_url)) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        link.textContent = popup.cta_label;
+        actions.appendChild(link);
+        dialog.appendChild(actions);
+      }
 
       dialog.addEventListener('close', () => {
         dialog.remove();
@@ -230,45 +251,48 @@
       dialog.focus();
     };
 
-    if (header) {
-      const banner = document.createElement('button');
-      banner.type = 'button';
-      banner.className = 'announcement-banner announcement-banner-event';
+    let visibleCount = 0;
 
-      const renderBanner = () => {
-        const copy = getCopy();
-        banner.innerHTML =
-          '<div class="container announcement-banner-inner">' +
-            `<span class="announcement-text">${copy.bannerText}</span>` +
-            `<span class="announcement-link">${copy.bannerLink}</span>` +
-          '</div>';
-      };
+    banners.forEach((banner) => {
+      const id = banner.getAttribute('data-banner-id');
+      const start = parseBannerDate(banner.getAttribute('data-banner-start'));
+      const end = parseBannerDate(banner.getAttribute('data-banner-end'));
+      const dataScript = header.querySelector(`script.banner-popup-data[data-banner-for="${CSS.escape(id)}"]`);
 
-      renderBanner();
-      banner.addEventListener('click', openModal);
-
-      const moveBanner = header.querySelector('.announcement-banner');
-      if (moveBanner) {
-        moveBanner.insertAdjacentElement('afterend', banner);
-      } else {
-        header.insertBefore(banner, header.firstChild);
+      if ((start && now < start) || (end && now >= end)) {
+        banner.remove();
+        if (dataScript) dataScript.remove();
+        return;
       }
 
-      const syncHeaderHeight = () => {
-        document.documentElement.style.setProperty('--header-actual-height', `${header.offsetHeight}px`);
-      };
-      syncHeaderHeight();
-      window.addEventListener('accsw:langchange', () => {
-        renderBanner();
-        syncHeaderHeight();
-      });
-    }
+      banner.hidden = false;
+      visibleCount += 1;
 
-    try {
-      if (sessionStorage.getItem(storageKey)) return;
-    } catch (e) {}
+      if (banner.getAttribute('data-banner-type') === 'popup' && dataScript) {
+        try {
+          const data = JSON.parse(dataScript.textContent);
+          banner.addEventListener('click', () => openModal(data));
 
-    openModal();
+          const autoOpen = banner.getAttribute('data-banner-auto-open') !== 'false';
+          if (autoOpen && !firstAutoOpen) {
+            let dismissed = false;
+            try {
+              dismissed = Boolean(sessionStorage.getItem(`accsw_banner_dismissed_${id}`));
+            } catch (e) {}
+            if (!dismissed) firstAutoOpen = data;
+          }
+        } catch (e) {}
+      }
+    });
+
+    header.classList.toggle('has-announcement', visibleCount > 0);
+    const syncHeaderHeight = () => {
+      document.documentElement.style.setProperty('--header-actual-height', `${header.offsetHeight}px`);
+    };
+    syncHeaderHeight();
+    window.addEventListener('accsw:langchange', syncHeaderHeight);
+
+    if (firstAutoOpen) openModal(firstAutoOpen);
   };
 
   // 2. Standard Page Initialization
@@ -278,7 +302,7 @@
     initExternalLinks();
     initHeader(header);
     initMoveLanguageSwitcher();
-    initEventPopup(header);
+    initBanners(header);
     document.querySelectorAll('.copyright-year').forEach((el) => {
       el.textContent = new Date().getFullYear();
     });

@@ -1473,23 +1473,35 @@ html[lang="zh"] .hero-section .hero-tagline {
   opacity: 0.85;
 }
 
-.announcement-banner-event {
+.announcement-banner[hidden] {
+  display: none !important;
+}
+
+.announcement-banner-popup {
   display: block;
-  background: #F5EFFA;
-  color: var(--text-primary);
   border: none;
-  border-bottom: 1px solid var(--border-light);
-  box-shadow: none;
   cursor: pointer;
   font-family: var(--font-family);
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, filter 0.2s ease;
 }
 
-.announcement-banner-event:hover {
+.announcement-banner-popup:hover {
+  filter: brightness(1.06);
+}
+
+.announcement-banner-secondary {
+  background: #F5EFFA;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: none;
+}
+
+.announcement-banner-secondary.announcement-banner-popup:hover {
   background: #EDE3F6;
+  filter: none;
 }
 
-.announcement-banner-event .announcement-link {
+.announcement-banner-secondary .announcement-link {
   color: var(--primary-color);
 }
 
